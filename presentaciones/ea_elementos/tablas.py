@@ -240,12 +240,13 @@ def tabla_vigilancia(filas, cabeceras=("Opción", "Por qué se vigila", "Qué la
             f'<tbody>{trs}</tbody></table>')
 
 
-def tabla_comparativa(columnas_, filas, destacada=None, W=520, ancho_criterio=180, alinear="center", H=None):
+def tabla_comparativa(columnas_, filas, destacada=None, W=520, ancho_criterio=180, alinear="center", H=None, tam=None):
     """Tabla comparativa de opciones por criterio, con la columna recomendada sombreada en gris cálido.
     columnas_: nombres de las opciones; filas: [(criterio, [valores])], donde cada valor es 'si', 'no',
     'parcial', 'nd', un entero de 0 a 4 (bola de Harvey) o un texto corto. alinear: 'left' para columnas de texto
     (fichas de parámetros), que se leen mejor alineadas que centradas. H: alto total (las filas reparten el sobrante), para acabar
-    a ras de la pieza de al lado.
+    a ras de la pieza de al lado. tam: px del texto de las celdas y del criterio (por defecto, los de la hoja de estilo),
+    para tablas de texto que llenan una slide de presentación (C8).
     Cuándo usarlo: comparar 2 a 5 opciones en 4 a 10 criterios cualitativos.
     Cuándo no: si los criterios tienen pesos y notas (usa matriz_puntuacion)."""
     def celda(v):
@@ -253,28 +254,35 @@ def tabla_comparativa(columnas_, filas, destacada=None, W=520, ancho_criterio=18
             return marca(v)
         if isinstance(v, int):
             return harvey(v)
-        return f'<span style="font-size:13px">{md(v)}</span>'
-    hd = "".join(f'<th style="text-align:{alinear};padding-top:8px;{f"color:{FG1};background:{FILL};border-radius:8px 8px 0 0;" if j == destacada else ""}">{E(c)}</th>'
+        return f'<span style="font-size:{tam or 13}px;line-height:1.4">{md(v)}</span>'
+    hd = "".join(f'<th style="text-align:{alinear};padding-top:8px;{f"font-size:{tam}px;" if tam else ""}{f"color:{FG1};background:{FILL};border-radius:8px 8px 0 0;" if j == destacada else ""}">{E(c)}</th>'
                  for j, c in enumerate(columnas_))
     cuerpo = "".join(
-        f'<tr><td class="nm" style="width:{ancho_criterio}px">{E(cr)}</td>' + "".join(
+        f'<tr><td class="nm" style="width:{ancho_criterio}px;{f"font-size:{tam}px;line-height:1.35" if tam else ""}">{E(cr)}</td>' + "".join(
             f'<td style="text-align:{alinear};{f"background:{FILL};" if j == destacada else ""}">{celda(v)}</td>' for j, v in enumerate(vals)) + '</tr>'
         for cr, vals in filas)
     return f'<table class="tb" style="width:{W}px;{f"height:{H}px;" if H else ""}"><thead><tr><th></th>{hd}</tr></thead><tbody>{cuerpo}</tbody></table>'
 
 
-def tabla_con_barras(cabeceras, filas, col_valor, destacado=None, unidad="", W=520, ancho_barra=120, H=None):
+def tabla_con_barras(cabeceras, filas, col_valor, destacado=None, unidad="", W=520, ancho_barra=120, H=None, maximo=None, color=None, decimales=None):
     """Tabla con una barra en la columna numérica (y la cifra al lado), para leer y comparar a la vez.
     filas: [[celdas]]; col_valor: índice de la columna numérica; destacado: índice de fila en rojo. H: alto total (reparte las filas).
+    maximo: valor de la barra llena (por defecto, el mayor de la tabla); un tope fijo (100) hace comparables dos tablas hermanas.
+    color: color de las barras que no son el destacado (por defecto, el neutro claro); decimales: cifras con ese número
+    fijo de decimales («41,0» junto a «41,5»).
+    Una fila sin cifra lleva un texto en la columna numérica («Sin puntuar»), que sale en gris y sin barra.
     Cuándo usarlo: rankings con varias columnas de texto (empresa, país, tipo) y una magnitud.
     Cuándo no: si hay objetivo y referencia por fila (usa tabla_referencia)."""
-    mx = max(f[col_valor] for f in filas)
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    mx = maximo or max(f[col_valor] for f in filas if num(f[col_valor]))
     def cel(i, j, v):
+        if j == col_valor and not num(v):
+            return f'<td><span style="font-size:12.5px;color:var(--fg3)">{md(str(v))}</span></td>'
         if j == col_valor:
-            c = RED if i == destacado else NEUTRO
+            c = RED if i == destacado else (color or NEUTRO)
             return (f'<td><div style="display:flex;align-items:center;gap:8px"><div style="width:{ancho_barra}px;height:10px;background:var(--light-grey)">'
                     f'<div style="width:{v / mx * 100:.1f}%;height:100%;background:{c}"></div></div>'
-                    f'<b style="font-size:13px;color:{RED if i == destacado else FG1}">{fmt(v)}{E(unidad)}</b></div></td>')
+                    f'<b style="font-size:13px;color:{RED if i == destacado else FG1}">{fmt(v) if decimales is None else f"{v:.{decimales}f}".replace(".", ",")}{E(unidad)}</b></div></td>')
         return f'<td class="{"nm" if j == 0 else ""}"{" style=\"color:var(--red)\"" if j == 0 and i == destacado else ""}>{E(str(v))}</td>'
     hd = "".join(f"<th>{E(c)}</th>" for c in cabeceras)
     cuerpo = "".join("<tr>" + "".join(cel(i, j, v) for j, v in enumerate(f)) + "</tr>" for i, f in enumerate(filas))

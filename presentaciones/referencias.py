@@ -155,7 +155,7 @@ def comprobar_confidencial(skill=None, palabras=5):
     err = []
     for r in rutas:
         t = re.sub(r"base64,[A-Za-z0-9+/=]+", "", r.read_text(encoding="utf-8"))
-        err += [f"{r.name} cita «{w}»" for w in terminos if re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", t)]
+        err += [f"{r.name} cita «{w}»" for w in terminos if re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", t, re.I)]
     norm = lambda s: re.sub(r"\s+", " ", re.sub(r"[^\wáéíóúñü%]+", " ", s.lower())).strip()
     decks_txt = [norm(" ".join(p.get_text() for p in fitz.open(str(BRAIN / d)))) for d in decks().values() if (BRAIN / d).exists()]
     for n in ("build_galeria_elementos.py", "build_reglas_uso.py"):

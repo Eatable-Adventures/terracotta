@@ -614,7 +614,7 @@ def ej2(nombre):
             dict(rotulo="Demanda: marcas lácteas", paises=["México", "Colombia", "Perú", "Chile", "Argentina"], punto=(-70, 2), lado="izq", destacado=True,
                  actores=["Cliente Demo", "OMEGA"]),
             dict(rotulo="Proveedores asiáticos", paises=["Japón", "China", "South Korea", "Malaysia"], punto=(125, 33), lado="der",
-                 actores=["SIGMA", "KAPPA", "THETA"])], W=1150),
+                 actores=["LAMBDA", "KAPPA", "THETA"])], W=1150),
         "convergencia": lambda: X.convergencia([
             dict(icono="gavel", rotulo="Etiquetado", texto="«Lo que frena hoy es la **etiqueta**: qué se puede declarar y cómo.»",
                  detalle="Decir «sin azúcar añadido» exige cumplir **la norma de alegaciones**, y cada país la aplica a su modo."),

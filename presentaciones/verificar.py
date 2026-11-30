@@ -19,6 +19,8 @@ Comprueba, en orden:
  15. Que el núcleo se genera desde las piezas (tarjetas e índice) y que las cifras que cita la documentación cuadran.
  14. Que los tokens del núcleo cuadran con el código (rampa y verde) y que charts/funnel.py da lo mismo que embudo_canonico.
  13. Que ninguna tarjeta de la galería tiene textos que se solapan, se salen o quedan cortados (auditar_galeria).
+ 16. Que la capa interactiva (ea_interactivo) tiene sus piezas y que un deck con presentar=True sale en PDF con sus páginas;
+     sin presentar, el HTML no lleva script.
 
 Ejecutar: python3 verificar.py [--png DIR]   (con --png deja la prueba de humo en PNG para mirarla)
 """
@@ -109,6 +111,27 @@ def main():
     (d / "prueba.html").write_text(html_, encoding="utf-8")
     n = pdf(d / "prueba.html", d / "prueba.pdf")
     paso("Prueba de humo de la base fija en PDF", n == len(paginas), f"{n} páginas de {len(paginas)}")
+
+    import ea_interactivo as I
+    piezas_i = ["brain_departamentos", "flujo_centralizacion", "dashboard_interactivo", "pipeline_interactivo", "ficha_cliente_ideal",
+                "alternar", "pasos_ia", "funnel_fases", "crm_interactivo", "mercado_dos_caminos", "hoja_fuentes", "cascada_mercado",
+                "bottomup_construccion"]
+    faltan_i = [p for p in piezas_i if not callable(getattr(I, p, None))]
+    pieza_i = I.brain_departamentos(
+        [("ventas", "Ventas", "handshake"), ("marketing", "Marketing", "campaign"), ("producto", "Producto", "science"),
+         ("operaciones", "Operaciones", "precision_manufacturing")],
+        [("contexto", "Contexto", "database", "¿Qué información tiene?", ["Nada", "Documentos sueltos", "Base estable", "Datos conectados"]),
+         ("equipo", "Equipo", "groups", "¿Quién lo usa?", ["Nadie", "Una persona", "Varias", "Todo el equipo"]),
+         ("control", "Control", "verified", "¿Cómo se revisa?", ["No se revisa", "A ojo", "Con fuentes", "Con reglas"])],
+        [("a", "Empresa Alfa", "AL"), ("b", "Empresa Beta", "BE")], clave="verificar", W=1152, H=X.alto_cuerpo(1, False))
+    slides_i = [ea_deck.slide(ea_deck.cabecera("01. Prueba", 'Capa <span class="hl-red">interactiva</span>') + pieza_i, 1, 2, "Fuente: datos ficticios", "uso interno"),
+                ea_deck.slide(cuerpo, 2, 2, "Fuente: datos ficticios", "uso interno")]
+    html_i = ea_deck.documento("Prueba interactiva", slides_i, X.CSS + X.fuente_iconos(), presentar=True)
+    (d / "interactivo.html").write_text(html_i, encoding="utf-8")
+    n = pdf(d / "interactivo.html", d / "interactivo.pdf")
+    sin_presentar = "<script>" not in ea_deck.documento("P", slides_i[1:], X.CSS)
+    paso("Modo presentación y capa interactiva", not faltan_i and n == 2 and "presentando" in html_i and sin_presentar,
+         f"faltan {faltan_i}" if faltan_i else f"{len(piezas_i)} piezas, {n} páginas de 2 con presentar=True, sin script si no se pide")
 
     import json, medir_deck
     cal = json.loads(medir_deck.CALIB.read_text(encoding="utf-8"))

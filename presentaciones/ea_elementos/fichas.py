@@ -35,14 +35,17 @@ def tarjeta_actor(nombre, sub="", frase="", logo_html="", rotulo=None, compacta=
 
 
 def etiquetas_icono(items, vertical=True, caja=True, tam=None, llenar=False):
-    """Etiquetas pequeñas con icono en caja (condiciones, capacidades). items: [(icono, texto)].
+    """Etiquetas pequeñas con icono en caja (condiciones, capacidades). items: [(icono, texto)] o
+    [(icono, texto, descripcion)]: con descripción, una línea fina bajo el texto en negrita (qué es cada pieza).
     caja: False deja el icono rojo sin el cuadrado rosa; tam: texto en px (por defecto, el de .tile);
     llenar: la lista ocupa el alto de su columna y las etiquetas se lo reparten (para acabar a ras de la pieza de al lado)."""
     d = "column" if vertical else "row"
     ic_ = (lambda ic: icono_caja(ic, 17, caja=28, radio=8)) if caja else (lambda ic: icono(ic, 24, RED))
     return (f'<div style="display:flex;flex-direction:{d};gap:6px;{"flex:1;" if llenar else ""}">' + "".join(
         f'<div class="tile" style="flex:1;background:var(--light-grey);box-shadow:inset 0 0 0 1px var(--border-2);padding:6px {14 if not caja else 10}px;'
-        f'{f"font-size:{tam}px;" if tam else ""}">{ic_(ic)}<b>{E(t)}</b></div>' for ic, t in items) + '</div>')
+        f'{f"font-size:{tam}px;" if tam else ""}">{ic_(it[0])}' + (f'<div style="min-width:0"><b style="display:block">{E(it[1])}</b>'
+        f'<span style="display:block;font-weight:400;font-size:.86em;line-height:1.35;color:var(--fg2);margin-top:2px">{md(it[2])}</span></div>'
+        if len(it) > 2 and it[2] else f'<b>{E(it[1])}</b>') + '</div>' for it in items) + '</div>')
 
 
 def grupo_fichas(titulo, fichas, destacado=False):
@@ -139,14 +142,16 @@ def lista_numerada(items, W=520, H=None, tam_texto=13, tam_titulo=14):
         for i, (t, x) in enumerate(items)) + '</div>')
 
 
-def aviso(texto_, tipo="clave", W=520, centrar=False):
+def aviso(texto_, tipo="clave", W=520, centrar=False, compacta=False, icono_=None):
     """Recuadro de llamada: 'clave' (rosa con borde rojo), 'aviso' (icono de alerta) o 'nota' (gris).
     centrar: el icono centrado en alto con el texto (para textos de dos o tres líneas).
+    compacta: letra de 12,5 px y menos relleno, para un pendiente al pie del cuerpo. icono_: otro icono en lugar del del tipo.
     Cuándo usarlo: una advertencia, un supuesto crítico o una idea que no puede perderse, dentro del cuerpo.
     Cuándo no: para la conclusión de la slide (eso es la banda de cuerpo_slide)."""
     bg, bd, ic = {"clave": (TINT, RED, "new_releases"), "aviso": ("#fff", ORANGE, "warning"), "nota": (FILL, FG4, "rate_review")}[tipo]
-    return (f'<div style="width:{W}px;display:flex;gap:12px;align-items:{"center" if centrar else "flex-start"};background:{bg};border-left:3px solid {bd};'
-            f'padding:12px 16px;font-size:14px;line-height:1.45;color:var(--fg1)">{icono(ic, 22, bd)}<div>{md(texto_)}</div></div>')
+    relleno, tam, tam_ic = ("8px 14px", 12.5, 18) if compacta else ("12px 16px", 14, 22)
+    return (f'<div style="width:{W}px;display:flex;gap:{10 if compacta else 12}px;align-items:{"center" if centrar else "flex-start"};background:{bg};border-left:3px solid {bd};'
+            f'padding:{relleno};font-size:{tam}px;line-height:1.45;color:var(--fg1)">{icono(icono_ or ic, tam_ic, bd)}<div>{md(texto_)}</div></div>')
 
 
 def persona(nombre, cargo, iniciales=None, destacada=False):
@@ -369,31 +374,44 @@ def ficha_empresa(e, W=1100):
     return f'<div style="width:{W}px">{cab}{cuerpo}{pie}</div>'
 
 
-def columnas_numeradas(items, W=1100, H=None, tam_texto=13, tam_cifra=15, rojo=True, compacta=False):
+def columnas_numeradas(items, W=1100, H=None, tam_texto=13, tam_cifra=15, rojo=True, compacta=False,
+                       tam_titulo=14, titulo_rojo=False, rojo_cifras=None, tam_rotulo=11, alto_pie=None):
     """Columnas numeradas: 01, 02 y 03 en rojo con icono, título, texto y, al pie, una caja con una o dos cifras;
     separadores verticales finos entre columnas. items: [dict(titulo, texto, icono=None, cifras=[(cifra, rótulo)])].
     H: alto total (las cajas de cifras bajan al pie). tam_texto y tam_cifra: px del texto y de las cifras.
     rojo=False: números y cifras en negro (K1), y el foco se pone en el texto con **negrita**.
     compacta: número, icono y título en una sola línea, para el pie de una slide con otra pieza encima.
+    tam_titulo: px del título; titulo_rojo: título en el rojo de la marca, como los números.
+    rojo_cifras: color de las cifras aparte del de los números (None: el de rojo); tam_rotulo: px del rótulo de las cifras.
+    pie (en cada item, opcional): dict(rotulo, texto), un bloque con filete fino justo encima de las cifras;
+    alto_pie: alto fijo en px de ese bloque, para que arranque a la misma altura en todas las columnas.
     Cuándo usarlo: el resumen ejecutivo o la síntesis de evidencia en 2 a 4 ideas, cada una con su dato.
     Cuándo no: recomendaciones o pasos que se leen en orden de arriba abajo (usa lista_numerada)."""
     n = len(items)
     cols = []
+    rc = rojo if rojo_cifras is None else rojo_cifras
+    ct = "red" if titulo_rojo else "fg1"
     for i, it in enumerate(items):
         ic = icono(it["icono"], 18, RED) if it.get("icono") else ""
+        pie = ""
+        if it.get("pie"):
+            pie = (f'<div style="margin-top:auto;border-top:1px solid var(--border-2);padding-top:10px;margin-bottom:14px;'
+                   f'{f"height:{alto_pie}px;box-sizing:border-box;" if alto_pie else ""}">'
+                   f'<div class="k2" style="margin-bottom:4px">{E(it["pie"]["rotulo"])}</div>'
+                   f'<div style="font-size:{tam_texto}px;line-height:1.45;color:var(--fg1)">{md(it["pie"]["texto"])}</div></div>')
         cif = ""
         if it.get("cifras"):
-            cif = ('<div style="margin-top:auto;display:flex;border:1px solid var(--border-1);border-radius:10px;padding:10px 4px">' + "".join(
+            cif = (f'<div style="{"" if pie else "margin-top:auto;"}display:flex;border:1px solid var(--border-1);border-radius:10px;padding:10px 4px">' + "".join(
                 f'<div style="flex:1;text-align:center;padding:0 8px;{"border-left:1px solid var(--border-2);" if k else ""}">'
-                f'<b style="display:block;font-size:{tam_cifra}px;color:var(--{"red" if rojo else "fg1"});white-space:nowrap">{E(c)}</b>'
-                f'<span style="font-size:11px;line-height:1.25;color:var(--fg2);font-weight:600">{E(r)}</span></div>' for k, (c, r) in enumerate(it["cifras"])) + '</div>')
+                f'<b style="display:block;font-size:{tam_cifra}px;color:var(--{"red" if rc else "fg1"});white-space:nowrap">{E(c)}</b>'
+                f'<span style="font-size:{tam_rotulo}px;line-height:1.25;color:var(--fg2);font-weight:600">{E(r)}</span></div>' for k, (c, r) in enumerate(it["cifras"])) + '</div>')
         cols.append(f'<div style="display:flex;flex-direction:column;padding:0 22px;{"border-left:1px solid var(--border-2);" if i else "padding-left:0;"}{"padding-right:0;" if i == n - 1 else ""}">'
                     + (f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:20px;font-weight:700;color:var(--{"red" if rojo else "fg1"});'
                        f'letter-spacing:-.02em">{i + 1:02d}</span>{ic}<b style="font-size:14px;line-height:1.3;color:var(--fg1)">{E(it["titulo"])}</b></div>'
                        f'<div style="font-size:{tam_texto}px;line-height:1.45;color:var(--fg2)">{md(it["texto"])}</div>{cif}</div>' if compacta else
                        f'<div style="display:flex;align-items:center;gap:10px"><span style="font-size:28px;font-weight:700;color:var(--{"red" if rojo else "fg1"});letter-spacing:-.02em">{i + 1:02d}</span>{ic}</div>'
-                       f'<b style="font-size:14px;line-height:1.3;color:var(--fg1);margin:8px 0">{E(it["titulo"])}</b>'
-                       f'<div style="font-size:{tam_texto}px;line-height:1.45;color:var(--fg2);margin-bottom:14px">{md(it["texto"])}</div>{cif}</div>'))
+                       f'<b style="font-size:{tam_titulo}px;line-height:1.3;color:var(--{ct});margin:8px 0">{E(it["titulo"])}</b>'
+                       f'<div style="font-size:{tam_texto}px;line-height:1.45;color:var(--fg2);margin-bottom:14px">{md(it["texto"])}</div>{pie}{cif}</div>'))
     return f'<div style="width:{W}px;{f"height:{H}px;" if H else ""}display:grid;grid-template-columns:repeat({n},1fr);align-items:stretch">{"".join(cols)}</div>'
 
 

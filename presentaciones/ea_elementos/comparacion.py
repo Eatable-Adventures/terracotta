@@ -174,11 +174,12 @@ def mancuerna(filas, rotulos=("Actual", "Objetivo"), dominio=None, unidad="", W=
     return _con_leyenda(_svg(W, H, "".join(s)), [(REFERENCIA, rotulos[0], "punto"), (RED, rotulos[1], "punto")])
 
 
-def bala(filas, unidad="", W=520, ancho_rotulo=140, fmt_valor=None):
+def bala(filas, unidad="", W=520, ancho_rotulo=140, fmt_valor=None, porcentaje=True):
     """Avance hacia objetivo (sustituye al gráfico de bala clásico): por KPI, una pista gris hasta el máximo de la
     escala, la barra roja hasta el valor real y una marca negra con la cifra del objetivo encima; a la derecha,
     el valor y el porcentaje del objetivo alcanzado (verde si lo cumple).
     filas: [dict(rotulo, valor, objetivo, maximo, sub=None, menor_mejor=False, unidad=None)].
+    porcentaje=False quita la línea del porcentaje y deja solo el valor (menos carga en un hueco pequeño).
     Cuándo usarlo: cuadros de mando con 3 a 6 KPI frente a su objetivo, en poco espacio.
     Cuándo no: un único KPI protagonista (usa indicador o cifra_delta)."""
     der, alto, sep = 112, 10, 40
@@ -198,7 +199,7 @@ def bala(filas, unidad="", W=520, ancho_rotulo=140, fmt_valor=None):
         pct = (d["objetivo"] / d["valor"] if d.get("menor_mejor") else d["valor"] / d["objetivo"]) * 100
         ok = pct >= 99.5
         L.div(W - der + 14, y0 + alto / 2, der - 14, f'<b style="font-size:15px;color:var(--red)">{E(f(d["valor"]))}</b>'
-              f'<div style="font-size:11px;font-weight:600;color:{VALIDACION if ok else FG2}">{round(pct)} % del objetivo</div>', va="middle")
+              + (f'<div style="font-size:11px;font-weight:600;color:{VALIDACION if ok else FG2}">{round(pct)} % del objetivo</div>' if porcentaje else ""), va="middle")
     return L.render()
 
 

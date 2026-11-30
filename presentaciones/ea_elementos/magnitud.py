@@ -16,18 +16,21 @@ from .base import (_logo_html, flecha_svg)
 __all__ = ["embudo", "columnas", "barras_ranking", "barras_agrupadas", "barras_apiladas", "piruletas", "pictograma", "pareto", "comparador_unidad", "barras_variacion", "ranking_logos"]
 
 
-def embudo(etapas, clave=None, objetivo=None, label_size=15, sub_size=12, W=None):
+def embudo(etapas, clave=None, objetivo=None, label_size=15, sub_size=12, W=None, insignias=True, alto=68, tam_cifra=24, hueco=12):
     """Embudo canónico de discos apilados (embudo_canonico.py, no se duplica aquí). etapas: [(nombre, subtítulo, valor)].
     clave: índice de la etapa cuya etiqueta se refuerza (solo sube el peso, de 600 a 700; los discos no cambian).
     label_size y sub_size: a la escala del texto vecino.
     W: ancho en px; si se da, label_size y sub_size son los px reales de la slide, sea cual sea el ancho.
     El alto sale de W y del número de etapas (proporción fija del embudo canónico): para llenar, 4 o 5 etapas y lectura al lado.
+    insignias: False quita las insignias numeradas de la izquierda. alto: alto de cada disco (68 por defecto) para un embudo más alto.
+    tam_cifra: cifra dentro del disco en unidades del lienzo (24). hueco: separación entre discos (12).
     Cuándo usarlo: un cribado con etapas (documentos, candidatos), uno por bloque como máximo.
     Cuándo no: si las etapas no son un filtro sucesivo, o si ya hay otro embudo en el bloque (pasa los datos a contadores)."""
     if W:                            # el SVG se escala al ancho: se compensa para que la letra salga a su tamaño real
-        label_size, sub_size = label_size * 800 / W, sub_size * 800 / W
-        return f'<div style="width:{W}px">{funnel_svg(etapas, goal=objetivo, key=clave, label_size=label_size, sub_size=sub_size)}</div>'
-    return funnel_svg(etapas, goal=objetivo, key=clave, label_size=label_size, sub_size=sub_size)
+        ancho = 800 if insignias else 800 - round(265 - 340 / 2 - 2)      # ancho del lienzo que se escala a W
+        label_size, sub_size = label_size * ancho / W, sub_size * ancho / W
+        return f'<div style="width:{W}px">{funnel_svg(etapas, goal=objetivo, key=clave, label_size=label_size, sub_size=sub_size, insignias=insignias, alto=alto, tam_cifra=tam_cifra, hueco=hueco)}</div>'
+    return funnel_svg(etapas, goal=objetivo, key=clave, label_size=label_size, sub_size=sub_size, insignias=insignias, alto=alto, tam_cifra=tam_cifra, hueco=hueco)
 
 
 def _bh(x, y, w, h, c, r=3):
@@ -148,31 +151,38 @@ def barras_agrupadas(categorias, series, colores=None, unidad="", W=520, H=260, 
     return _con_leyenda(_svg(W, H, "".join(s)), [(c, n) for c, (n, _) in zip(cols, series)])
 
 
-def barras_apiladas(categorias, series, porcentaje=True, W=520, ancho_rotulo=120, alto=26, sep=12):
+def barras_apiladas(categorias, series, porcentaje=True, W=520, ancho_rotulo=120, alto=26, sep=12,
+                    maximo=None, tam_valor=12, fmt_valor=None, total=True, leyenda=True):
     """Barras horizontales apiladas al 100% (o absolutas), con el porcentaje dentro de cada tramo si cabe.
     series: [(nombre, [valores por categoría])] en la rampa de rojos.
+    maximo: escala común en absoluto (para alinear varias piezas de una fila cada una); tam_valor: px de la cifra del tramo;
+    fmt_valor: formato de la cifra en absoluto («51,2 M»); total: False quita el total al final de la barra;
+    leyenda: False la quita (para filas sueltas que comparten una leyenda).
     Cuándo usarlo: la composición de 3 a 6 elementos (mezcla de canales, reparto de un gasto).
     Cuándo no: si lo que importa es comparar un tramo intermedio entre filas (cuesta leerlo; usa barras_agrupadas)."""
     cols = rampa(len(series))
     tot = [sum(v[i] for _, v in series) for i in range(len(categorias))]
-    mx = max(tot)
+    mx = maximo or max(tot)
+    fv = fmt_valor or fmt
     H = len(categorias) * (alto + sep) - sep
     s = []
     for i, cat in enumerate(categorias):
         y0, x0 = i * (alto + sep), ancho_rotulo
-        ancho = W - ancho_rotulo - (0 if porcentaje else 40)
-        s.append(text(ancho_rotulo - 10, y0 + alto / 2 + 4.5, cat, 13, 400, FG2, "end"))
+        ancho = W - ancho_rotulo - (0 if porcentaje or not total else 40)
+        if cat:
+            s.append(text(ancho_rotulo - 10, y0 + alto / 2 + 4.5, cat, 13, 400, FG2, "end"))
         for k, (_, vals) in enumerate(series):
             share = vals[i] / tot[i]
             w = ancho * (share if porcentaje else vals[i] / mx)
             s.append(rect(x0, y0, max(w - 2, 0), alto, cols[k]))
-            if w > 34:
-                lab = f"{round(share * 100)} %" if porcentaje else fmt(vals[i])
-                s.append(text(x0 + w / 2 - 1, y0 + alto / 2 + 4.5, lab, 12, 600, sobre(cols[k]), "middle"))
+            if w > 34 and vals[i]:
+                lab = f"{round(share * 100)} %" if porcentaje else fv(vals[i])
+                s.append(text(x0 + w / 2 - 1, y0 + alto / 2 + tam_valor * .37, lab, tam_valor, 600 if tam_valor <= 12 else 700, sobre(cols[k]), "middle"))
             x0 += w
-        if not porcentaje:
+        if not porcentaje and total:
             s.append(text(x0 + 6, y0 + alto / 2 + 4.5, fmt(tot[i]), 13, 700, FG1))
-    return _con_leyenda(_svg(W, H, "".join(s)), [(c, n) for c, (n, _) in zip(cols, series)])
+    svg = _svg(W, H, "".join(s))
+    return _con_leyenda(svg, [(c, n) for c, (n, _) in zip(cols, series)]) if leyenda else svg
 
 
 def piruletas(datos, referencia=None, destacado=None, unidad="", W=520, ancho_rotulo=150, paso=30, fmt_valor=None):

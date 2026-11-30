@@ -259,10 +259,68 @@ def _marcar_pendientes(cuerpo):
     return re.sub(r">([^<]*==[^<]*)<", lambda m: ">" + re.sub(patron, html_, m.group(1)) + "<", cuerpo)
 
 
-def documento(titulo, slides_html, css_extra="", idioma="es"):
+CSS_PRESENTAR = """
+@media screen{
+html.presentando,body.presentando{background:#111;overflow:hidden;}
+body.presentando .deck{padding:0;}
+body.presentando .slide:not(.actual){display:none;}
+body.presentando .slide.actual{position:fixed;left:50%;top:50%;margin:0;box-shadow:none;
+transform:translate(-50%,-50%) scale(var(--escala,1));transform-origin:center center;}
+}
+.pres-ayuda{position:fixed;right:16px;bottom:14px;font:500 12px Rubik,sans-serif;color:#857B72;background:rgba(255,255,255,.9);
+padding:6px 10px;border-radius:8px;z-index:50;transition:opacity .4s;}
+body.presentando .pres-ayuda{background:rgba(30,30,30,.85);color:#CFC8C0;}
+.pres-ayuda.fuera{opacity:0;pointer-events:none;}
+@media print{.pres-ayuda{display:none!important;}}
+"""
+
+JS_PRESENTAR = r"""
+(function(){
+var sl = Array.prototype.slice.call(document.querySelectorAll('.deck > .slide')), i = 0, b = document.body;
+var ay = document.createElement('div'); ay.className = 'pres-ayuda'; b.appendChild(ay);
+var pistas = b.dataset.pistas !== '0';
+function texto(){ var on = b.classList.contains('presentando');
+  ay.textContent = on ? (i + 1) + ' / ' + sl.length + (pistas ? ' · flechas para avanzar · F pantalla completa · Esc vista de documento' : '')
+                      : (pistas ? 'P para presentar' : '');
+  ay.style.display = ay.textContent ? '' : 'none'; }
+var t; function ayuda(){ ay.classList.remove('fuera'); clearTimeout(t); t = setTimeout(function(){ ay.classList.add('fuera'); }, 2500); texto(); }
+function escala(){ b.style.setProperty('--escala', Math.min(innerWidth/1280, innerHeight/720)); }
+function ir(n){ i = Math.max(0, Math.min(sl.length - 1, n)); sl.forEach(function(s, k){ s.classList.toggle('actual', k === i); });
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch (_) {} ayuda(); }
+function presentar(on){ b.classList.toggle('presentando', on); document.documentElement.classList.toggle('presentando', on); escala(); if (on) ir(i); else { sl.forEach(function(s){ s.classList.remove('actual'); }); sl[i].scrollIntoView(); ayuda(); } }
+addEventListener('resize', escala);
+document.addEventListener('keydown', function(ev){
+  if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.target.closest && ev.target.closest('input,textarea,select')) return;
+  var k = ev.key, on = b.classList.contains('presentando');
+  if (k === 'p' || k === 'P') { presentar(!on); return; }
+  if (!on) return;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') { ir(i + 1); ev.preventDefault(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') { ir(i - 1); ev.preventDefault(); }
+  else if (k === 'Home') ir(0); else if (k === 'End') ir(sl.length - 1);
+  else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else if (b.requestFullscreen) b.requestFullscreen(); }
+  else if (k === 'Escape' && !document.fullscreenElement) presentar(false);
+});
+var h = parseInt((location.hash || '').slice(1), 10); if (h >= 1 && h <= sl.length) i = h - 1;
+// las slides ocultas no piden sus fuentes: se cargan antes de ocultarlas, o el PDF sale sin iconos
+function arrancar(){ if (!matchMedia('print').matches) presentar(true); }
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("28px 'Material Symbols Outlined'", "home"),
+  document.fonts.load("700 16px Rubik", "a"), document.fonts.load("400 16px Rubik", "a")]).then(arrancar, arrancar);
+else arrancar();
+})();
+"""
+
+
+def documento(titulo, slides_html, css_extra="", idioma="es", presentar=False, pistas=True):
     """slides_html: lista de strings (portada(), agenda(), portadilla(), slide(), cierre()).
-    ==dato pendiente== sale marcado en cualquier texto (lo lista revisar_deck.py)."""
+    ==dato pendiente== sale marcado en cualquier texto (lo lista revisar_deck.py).
+    presentar: True para proyectar desde el navegador. Abre en modo presentación (una slide a pantalla, flechas o espacio
+    para avanzar, F pantalla completa, Esc vista de documento, P vuelve a presentar, #N en la URL abre la slide N). El PDF
+    sale igual. Sin él, la salida no cambia.
+    pistas: con presentar, False deja en el pie solo el número de slide al pasar de página, sin la ayuda de teclas."""
     slides_html = [_marcar_pendientes(s) for s in slides_html]
+    if presentar:
+        css_extra = css_extra + CSS_PRESENTAR
     return f"""<!doctype html>
 <html lang="{idioma}">
 <head>
@@ -276,10 +334,10 @@ def documento(titulo, slides_html, css_extra="", idioma="es"):
 {css_extra}
 </style>
 </head>
-<body>
+<body{' data-pistas="0"' if presentar and not pistas else ''}>
 <div class="deck">
 {chr(10).join(slides_html)}
-</div>
+</div>{f"{chr(10)}<script>{JS_PRESENTAR}</script>" if presentar else ""}
 </body>
 </html>
 """

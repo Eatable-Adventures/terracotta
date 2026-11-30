@@ -161,18 +161,19 @@ def organigrama(raiz, W=1100, alto=50, sep_v=40, ancho_max=170, gap=14):
     return L.render()
 
 
-def formula(factores, resultado, operadores=None, W=1100):
+def formula(factores, resultado, operadores=None, W=1100, numeros=True, centrar=False):
     """Fórmula de cálculo: cajas con cada factor (rótulo, cifra y fuente) unidas por operadores (×, +, −, ÷) y
     el resultado en rojo.
     factores: [(cifra, rótulo, fuente)]; resultado = (cifra, rótulo, fuente); operadores: uno menos que factores
-    (por defecto «×»).
+    (por defecto «×»). numeros: False quita el círculo con el número de cada factor; centrar: el texto de cada caja va
+    centrado a lo alto (cuando las cajas quedan de distinto contenido y se igualan en alto).
     Cuándo usarlo: enseñar el método de una cifra (tamaño de mercado, ahorro, business case) en una línea.
     Cuándo no: si hay más de 5 factores o varios niveles (usa arbol_drivers)."""
     ops = operadores or ["×"] * (len(factores) - 1)
     def caja(c, r, fu, n=None, final=False):
         bg, fg, sub = ("var(--red)", "#fff", "rgba(255,255,255,.85)") if final else ("#fff", FG1, FG3)
-        num = f'<span style="width:20px;height:20px;border-radius:50%;background:var(--surface-fill);color:var(--red);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px">{n}</span>' if n else ""
-        return (f'<div style="flex:1;min-width:0;background:{bg};border:1px solid {"var(--red)" if final else "var(--border-1)"};border-radius:14px;padding:14px 16px">'
+        num = f'<span style="width:20px;height:20px;border-radius:50%;background:var(--surface-fill);color:var(--red);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px">{n}</span>' if n and numeros else ""
+        return (f'<div style="flex:1;min-width:0;background:{bg};border:1px solid {"var(--red)" if final else "var(--border-1)"};border-radius:14px;padding:14px 16px{';display:flex;flex-direction:column;justify-content:center' if centrar else ''}">'
                 f'{num}<div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:{sub};line-height:1.3">{E(r)}</div>'
                 f'<div style="font-size:28px;font-weight:700;letter-spacing:-.02em;color:{fg};margin:4px 0">{E(c)}</div>'
                 f'<div style="font-size:12px;color:{sub};line-height:1.3">Fuente: {E(fu)}</div></div>')

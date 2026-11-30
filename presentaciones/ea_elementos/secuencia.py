@@ -28,7 +28,7 @@ def _fecha(d):
 _ROTULOS_PROCESO = {"es": ("Qué se resuelve", "Qué sale", "Quién"), "en": ("What it solves", "Output", "Who")}
 
 
-def proceso_flechas(pasos, fases=None, destacado=None, rotulos=None, W=1152, idioma="es", uniforme=False, repartir=False):
+def proceso_flechas(pasos, fases=None, destacado=None, rotulos=None, W=1152, idioma="es", uniforme=False, repartir=False, centrar=False):
     """Proceso en flechas encadenadas (rampa de rojos, de claro a oscuro) con una llave de fases encima y una tarjeta
     por paso: qué se resuelve (pregunta), qué sale y quién lo hace.
     pasos: [{"icono", "nombre", "pregunta", "sale", "quien"}], sin número en el nombre (numera sola); fases: [(primer paso, último paso, rótulo)] por índice;
@@ -37,6 +37,7 @@ def proceso_flechas(pasos, fases=None, destacado=None, rotulos=None, W=1152, idi
     alineados entre tarjetas (cada campo arranca a la misma altura en todas),
     en lugar de la pregunta destacada arriba y el resto al pie; para tarjetas en las que los tres campos pesan igual.
     repartir (con uniforme): los tres campos se reparten el alto de la tarjeta a partes iguales, sin hueco al pie.
+    centrar (con uniforme y repartir): el rótulo y el texto de cada campo, centrados a lo alto en su tramo (A3).
     Cuándo usarlo: un método de 3 a 5 pasos en el que importa quién hace qué y qué entrega cada paso.
     Cuándo no: si el proceso tiene ramas (usa arbol_tramite) o fechas (usa gantt); no dictar el protocolo del cliente."""
     rotulos = rotulos or _ROTULOS_PROCESO.get(idioma, _ROTULOS_PROCESO["es"])
@@ -65,7 +66,7 @@ def proceso_flechas(pasos, fases=None, destacado=None, rotulos=None, W=1152, idi
         if uniforme:
             campos = [(rotulos[0], p["pregunta"]), (rotulos[1], p["sale"]), (rotulos[2], p["quien"])]
             return (f'<div class="card{" hot" if hot else ""}" style="min-width:0;padding:16px 18px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;align-content:start;background:var(--paper)">'
-                    + "".join(f'<div style="{"border-top:1px solid var(--border-2);padding-top:12px" if i else ""}">'
+                    + "".join(f'<div style="{"border-top:1px solid var(--border-2);padding-top:12px;" if i else ""}{"display:flex;flex-direction:column;justify-content:center" if centrar else ""}">'
                               f'<span class="k2 {"red" if hot and not i else ""}" style="margin:0 0 4px">{E(r)}</span>'
                               f'<div style="font-size:15px;line-height:1.42;color:var(--fg1)">{md(t)}</div></div>' for i, (r, t) in enumerate(campos))
                     + '</div>')
@@ -95,7 +96,8 @@ def lista_precedentes(items, titulo="Precedentes", ancho=330):
                       for k, (a, t, e, fav) in enumerate(items)) + '</div>')
 
 
-def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=978, ancho_rotulo=172, lineas_mes=True, alto_fila=54):
+def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=978, ancho_rotulo=172, lineas_mes=True, alto_fila=54,
+          semanas_fecha=False, cabecera_gris=False, centrar_barras=False):
     """Gantt por días: meses y semanas arriba, una fila por fase con barras (llena en rojo o pausa en crema oscuro),
     fechas clave bajo las barras, la línea de decisión con su píldora granate y la marca de «Hoy».
     inicio: fecha de la semana 1 (date o 'DD-MM-YYYY'); semanas: número de semanas; filas: [{"rotulo", "sub",
@@ -105,6 +107,9 @@ def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=9
     leyenda: [(color css, texto, recto)]. Una barra de tipo 'hito' es un círculo negro en esa fecha (reuniones con el cliente),
     para no confundirlas con el trabajo. lineas_mes: False deja en la rejilla solo las semanas (sin la doble línea donde
     empieza un mes). alto_fila: alto de cada fila en px, para que el Gantt llene el cuerpo; barras y fechas van centradas.
+    semanas_fecha: la cabecera de cada semana lleva la fecha de su primer día (DD-MM) en lugar del número de semana,
+    para calendarios reales que se leen por fecha. cabecera_gris: cabecera en gris claro (--surface-fill, B3) y sin el filete
+    vertical de cada mes, que cae en el día 1 y no en una línea de semana. centrar_barras: el texto de las barras llenas, centrado.
     Cuándo usarlo: el cronograma de un proyecto de 8 a 30 semanas con 3 a 6 fases y una decisión.
     Cuándo no: para más de 6 filas o un plan de detalle por tareas (va en Excel o en el PM); sin fechas, usa proceso_flechas."""
     g0 = _fecha(inicio)
@@ -119,7 +124,7 @@ def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=9
         while d <= fin:
             sig = datetime.date(d.year + (d.month == 12), d.month % 12 + 1, 1)
             a, b = gx(d), gxe(min(sig - datetime.timedelta(days=1), fin))
-            out.append(f'<div class="cg-mes" style="left:{a}px;width:{round(b - a, 1)}px">{MESES[d.month - 1]} {str(d.year)[2:]}</div>')
+            out.append(f'<div class="cg-mes" style="left:{a}px;width:{round(b - a, 1)}px{";border-left:0" if cabecera_gris else ""}">{MESES[d.month - 1]} {str(d.year)[2:]}</div>')
             d = sig
         return "".join(out)
 
@@ -138,7 +143,8 @@ def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=9
             return (f'<i style="position:absolute;left:{round(gx(d1) + max(gxe(d1) - gx(d1), 20) / 2 - 8, 1)}px;top:{15 + dy}px;width:16px;height:16px;'
                     f'border-radius:50%;background:var(--fg1);box-shadow:0 0 0 3px var(--paper)"></i>')
         cls = "pausa" if tipo == "pausa" else "prop"
-        return f'<div class="cg-bar {cls}" style="left:{gx(d1)}px;width:{round(gxe(d2) - gx(d1), 1)}px;top:{11 + dy}px;height:24px">{E(txt)}</div>'
+        return (f'<div class="cg-bar {cls}" style="left:{gx(d1)}px;width:{round(gxe(d2) - gx(d1), 1)}px;top:{11 + dy}px;height:24px'
+                f'{";justify-content:center" if centrar_barras else ""}">{E(txt)}</div>')
 
     def cap(f):
         d, t, modo, dx = (list(f) + ["inicio", 0])[:4] if len(f) < 4 else f
@@ -151,7 +157,8 @@ def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=9
 
     fila = lambda lab, sub, dentro: (f'<div class="cg-row" style="{cols}{f";height:{alto_fila}px" if alto_fila != 54 else ""}"><div class="cg-lab"><b>{E(lab)}</b>{E(sub)}</div>'
                                      f'<div class="cg-time">{rejilla()}{dentro}</div></div>')
-    sems = "".join(f'<div class="cg-sem" style="left:{gx(g0 + datetime.timedelta(days=7 * (k - 1)))}px;width:{round(7 * ppd, 1)}px">{k}</div>'
+    sems = "".join(f'<div class="cg-sem" style="left:{gx(g0 + datetime.timedelta(days=7 * (k - 1)))}px;width:{round(7 * ppd, 1)}px">'
+                   f'{(g0 + datetime.timedelta(days=7 * (k - 1))).strftime("%d-%m") if semanas_fecha else k}</div>'
                    for k in range(1, semanas + 1))
     cuerpo = "".join(fila(f["rotulo"], f.get("sub", ""), "".join(barra(*b) for b in f.get("barras", [])) + "".join(cap(c) for c in f.get("fechas", [])))
                      for f in filas)
@@ -167,18 +174,19 @@ def gantt(inicio, semanas, filas, hoy=None, decision=None, leyenda=None, ancho=9
     if leyenda:
         ley = '<div class="cg-leg">' + "".join(f'<span><i class="sw" style="background:{c};{"border-radius:0" if recto else ""}"></i>{E(t)}</span>'
                                                for c, t, recto in leyenda) + '</div>'
-    tabla = (f'<div class="cg"><div class="cg-head" style="{cols}"><div class="cg-lab"></div><div class="cg-time"><div class="cg-meses">{meses()}</div>'
+    tabla = (f'<div class="cg"><div class="cg-head" style="{cols}{";background:var(--surface-fill);border-bottom-color:var(--border-2)" if cabecera_gris else ""}"><div class="cg-lab"></div><div class="cg-time"><div class="cg-meses">{meses()}</div>'
              f'<div class="cg-sems">{sems}</div></div></div><div class="cg-body">{cuerpo}</div></div>')
     # con leyenda, un solo bloque: como hermanos, un contenedor en fila encogía el Gantt y lo cortaba
     return f'<div style="flex:none;width:{ancho_rotulo + ancho:g}px">{tabla}{ley}</div>' if ley else tabla
 
 
-def chevrones(pasos, activo=None, W=1100, alto=54, punta=20, H=None, tam_texto=None):
+def chevrones(pasos, activo=None, W=1100, alto=54, punta=20, H=None, tam_texto=None, hueco=6):
     """Chevrones de proceso: flechas encadenadas con el rótulo dentro y una explicación corta debajo.
     pasos: [(rótulo, texto)] o [(rótulo, texto, [puntos])]; activo: índice del paso actual (los anteriores en rojo claro, el actual en
     rojo y los siguientes en gris). Sin activo, rampa de rojos de claro a oscuro.
     H: sube el chevrón y el texto, y con puntos por paso gana alto, pero sigue siendo una pieza baja: para llenar una slide, proceso_flechas.
     tam_texto: texto bajo el chevrón en px (el rótulo, uno más), para slides de apertura con poco texto.
+    hueco: separación entre chevrones en px (6 por defecto).
     Cuándo usarlo: un proceso lineal de 3 a 6 etapas, o dónde estamos dentro de él.
     Cuándo no: si cada etapa necesita más de dos líneas (usa proceso_flechas)."""
     n = len(pasos)
@@ -188,7 +196,7 @@ def chevrones(pasos, activo=None, W=1100, alto=54, punta=20, H=None, tam_texto=N
         tam, tam_rot, sep_txt = 15, 16, 20
     if tam_texto:
         tam, tam_rot = tam_texto, tam_texto + 1
-    g = 6
+    g = hueco
     w = (W - g * (n - 1)) / n
     if activo is None:
         cols = _rampa_pasos(n)

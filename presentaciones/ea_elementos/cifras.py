@@ -10,22 +10,25 @@ from .marcas import (delta)
 __all__ = ["contadores", "tarjeta_cifra", "tarjeta_kpi", "panel_kpi", "fila_parametros", "cifra_delta", "icono_dato"]
 
 
-def contadores(items, ancho=None, H=None, destacado=None, filete=None):
+def contadores(items, ancho=None, H=None, destacado=None, filete=None, lineas="todas"):
     """Contadores apilados: cifra grande en rojo, rótulo en negro y una línea que explica de dónde sale.
     items: [(cifra, rótulo, texto)]. H: alto total (reparte las filas). destacado: índice de la única cifra en rojo, y
     el resto en negro (K1: lo que nombra el título); sin él, todas en rojo.
     filete: color CSS de la raya superior; por defecto el gris de borde, como las de abajo; «var(--fg1)» la vuelve negra.
+    lineas: «todas» (por defecto), «entre» (solo entre filas, sin la de arriba ni la de abajo) o «ninguna».
     Cuándo usarlo: de 2 a 4 magnitudes que dan base a un mensaje (alcance de una búsqueda, tamaño de una muestra), al lado de un visual.
     Cuándo no: si las cifras se comparan entre sí (usa barras_objetivo) o si son más de 4 (pasa a tabla)."""
     w = f"width:{ancho}px;flex:none;" if ancho else "flex:1;"
     alto = f"height:{H}px;" if H else ""
     fl = "flex:1;display:flex;flex-direction:column;justify-content:center;" if H else ""
     color = lambda i: "" if destacado is None or i == destacado else ";color:var(--fg1)"
-    filas = "".join(f'<div style="{fl}padding:16px 0;border-bottom:1px solid var(--border-1)"><div><span class="big" style="font-size:38px{color(i)}">{E(a)}</span>'
+    n = len(items)
+    bb = lambda i: "" if lineas == "ninguna" or (lineas == "entre" and i == n - 1) else "border-bottom:1px solid var(--border-1)"
+    filas = "".join(f'<div style="{fl}padding:16px 0;{bb(i)}"><div><span class="big" style="font-size:38px{color(i)}">{E(a)}</span>'
                     f'<span style="font-size:17px;font-weight:600;color:var(--fg1);margin-left:10px">{E(b)}</span></div>'
                     f'<div style="font-size:14px;margin-top:4px">{md(c)}</div></div>' for i, (a, b, c) in enumerate(items))
-    borde = f"1px solid {filete or 'var(--border-1)'}"
-    return f'<div class="col" style="{w}{alto}gap:0;border-top:{borde}">{filas}</div>'
+    borde = f"border-top:1px solid {filete or 'var(--border-1)'}" if lineas == "todas" else ""
+    return f'<div class="col" style="{w}{alto}gap:0;{borde}">{filas}</div>'
 
 
 def tarjeta_cifra(cifra, unidad, titulo, texto, visual="", apilada=False, tam_cifra=None, arriba=False):

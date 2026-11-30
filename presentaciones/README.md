@@ -138,6 +138,54 @@ Si los datos solo dan una opción, no hace falta laboratorio: se usa esa y `desc
 
 Para cualquier otra slide, `generar` recibe una lista de `dict(nombre, gana, pierde, html)`. El laboratorio va junto al generador, nunca dentro del deck. Cadena de valor: guía de elección en [[Formatos de slide]].
 
+## Proyectar desde el navegador y slides interactivas
+
+- **Modo presentación:** `ea_deck.documento(..., presentar=True)`. El HTML abre con una slide a pantalla: flechas o espacio para avanzar, F pantalla completa, Esc vista de documento, P vuelve a presentar, `#N` en la URL abre la slide N. El PDF sale igual.
+- **Capa interactiva (`ea_interactivo.py`):** piezas para rellenar en directo durante una sesión. Van aparte de `ea_elementos` porque llevan JavaScript; en PDF salen con el estado de sus datos, sin animación ni controles. Se usan con `presentar=True`.
+- **`flujo_centralizacion()`:** las fuentes de cada departamento convergen en una base única, de la que se alimenta un dashboard al que entra quien lo consulta, con una franja de automatización. Se construye en cinco pasos (clic, puntos de arriba o flechas en modo presentación; la flecha solo pasa de slide al llegar al último paso). En PDF sale entera. Con `medio` (opcional), la tarjeta del centro deja de ser un dashboard en miniatura y lleva su icono, título y texto o etiquetas: sirve para contar con la misma forma otro sistema que se centraliza (por ejemplo, un CRM y su pipeline).
+- **`dashboard_interactivo()`:** un dashboard de ejemplo tal como lo ve quien lo recibe, con acabado de app: controles segmentados con un indicador que se desliza, cifras que cuentan hasta su valor al cambiar de mes (desde el valor que se ve, también si se interrumpe) y transiciones que se apagan con «reducir movimiento». Tiene pestañas, selector de mes, una fila de cifras con variación frente al mes anterior y frente al plan u objetivo (`rotulo_plan`) y minilínea, y una o dos gráficas con ancho relativo (`peso`): barras, línea, embudo, lista con estados, `indicadores` (tabla de lo que se reporta, con grupo, valor, marco y estado medido, estimado o pendiente) o `pieza`, que genera en Python una pieza de `ea_elementos` para cada mes con el tamaño exacto del hueco (embudo, donut, bala…). La nota del equipo de cada mes es opcional (texto o update en miniatura con rótulos). Rotula los datos inventados.
+- **`pipeline_interactivo()`:** el pipeline comercial de un CRM con acabado de app: una columna por etapa (4 a 7, la última es el cierre) con sus oportunidades y, debajo, el detalle de la que se pulsa: sus datos, quién decide (si falta, sale marcado), los criterios de salida de su etapa como casillas que se marcan en directo, lo que hace la IA en esa etapa y el botón para avanzar, que solo se activa con todo cumplido (si no, los criterios tiemblan). La que avanza viaja a su columna y entra arriba; también se puede marcar como perdida. Las que superan los días previstos de su etapa salen como atascadas, y arriba se recalculan abiertas, valor ponderado (probabilidad por etapa), atascadas y ganadas. «Reiniciar ejemplo» vuelve a los datos. En PDF, con la primera atascada abierta (o `seleccion`).
+- **`ficha_cliente_ideal()`:** ejercicio en directo: una ficha de 4 a 7 campos (opciones que se pulsan, de una o varias, o texto libre) y, al lado, las instrucciones para la IA, que se escriben solas desde una plantilla con `{campo}` (lo relleno resaltado, lo que falta como hueco con su nombre) y se copian con un botón. Una segunda vista enseña el resultado preparado de antemano con la ficha de ejemplo (tabla con encaje y un primer mensaje), rotulado como preparado, para no depender de la conexión. «Cargar ejemplo» rellena la ficha con la del resultado; lo rellenado se guarda en el navegador con su `clave`. En PDF, con el ejemplo.
+- **`alternar()`:** un control segmentado con una pregunta encima de varias variantes de la misma pieza, generadas en Python con el mismo tamaño (por ejemplo, una tabla con cada columna destacada), para que cada participante se reconozca en la suya. En PDF, la variante inicial.
+- **`pasos_ia()`:** de 3 a 6 pasos de trabajo con la IA. A la izquierda, la lista de pasos y el documento que se va llenando. A la derecha, el paso abierto con tres bloques: qué le dais, qué le pedís (las instrucciones) y qué os devuelve (ejemplo en filas). Avanza con clic o con las flechas, que solo pasan de slide en el último paso. Rotula el caso inventado con `ejemplo`.
+- **`funnel_fases()`:** el embudo canónico de discos con una fila alineada con cada disco, en 2 o 3 columnas (por ejemplo, herramientas, lo que hace la IA y lo que decidís). En la sesión, las filas aparecen fase a fase con clic o con las flechas; al imprimir salen todas. Hasta 5 fases y un objetivo, como el embudo canónico.
+- **`crm_interactivo()`:** un CRM de ejemplo con la estructura de un CRM abierto actual:
+  - barra lateral con objetos y vistas;
+  - tablas de empresas y personas;
+  - pipeline en kanban con importes por etapa y oportunidades estancadas;
+  - ficha de empresa con el papel de cada persona en la compra, cronología con los resúmenes de la IA, correos y tareas;
+  - tareas y dashboard comercial;
+  - workflows con disparador, acciones y pasos de IA;
+  - preguntas a la IA con respuestas preparadas.
+  Una tarjeta o una fila abre su ficha. Todo es inventado y va rotulado; en PDF, la vista inicial.
+- **`mercado_dos_caminos()`:** la plantilla de mercado funcionando:
+  - a un lado, el top-down, filtro a filtro; al otro, el bottom-up, de las cuentas al mercado;
+  - filas de base, filtro (%), factor, resultado y límite;
+  - cada supuesto se mueve con − y +, y su nivel de confianza (publicado, estimación, hipótesis, sin fuente) cambia con un clic;
+  - en el centro, si los dos caminos se encuentran (con `tolerancia`) y la revisión de la plantilla en directo: cifras sin fuente, alertas por fila (`alerta`) y cuentas por encima del `limite`.
+  «Restablecer el ejemplo» vuelve al inicio; en PDF, el ejemplo.
+- **`hoja_fuentes()`:** una hoja de supuestos con fuente, confianza y estado y, al lado, la fila abierta: qué se le pide a la IA, la fuente que cita, lo que devuelve y lo que valida el equipo, con un botón para marcarla como validada. Con `directorio`, una pestaña de fuentes abiertas. En PDF, la fila `seleccion`.
+- **`cascada_mercado()`:** el antes y el después de un dimensionamiento. A la izquierda, la cifra de pitch (un porcentaje del mercado mundial) y lo que le falta; en el centro, los filtros que se añaden uno a uno con su fuente, su tipo y el error que corrigen, más las comprobaciones (otro camino, capacidad); a la derecha, la cifra que queda y lo que la sostiene. `formato`: `filas`, `ecuacion`, `log` (columnas en escala logarítmica con la línea del «antes»), `zoom` (la cámara entra en la parte que se queda de cada nivel, con el contador «1 € de cada N») o `lupas` (un cuadrado por nivel con la parte ampliada en el siguiente). La tarjeta del después enseña el supuesto de cada paso con su cuenta y, al final, el comparado con el «antes» en 100 cuadros; sin comprobaciones, `despues["siguiente"]` dice qué falta antes de usar la cifra. En PDF, la cascada completa con un resumen.
+- **`bottomup_construccion()`:** el bottom-up que se construye desde las cuentas. Una rejilla de puntos (cada punto, un grupo de cuentas) que se filtra, toma valor y se convierte en mercado, junto a una escalera que sube un escalón por paso con su cifra; a la derecha, el supuesto de cada escalón con su cuenta y, al final, el cruce con el otro camino. En PDF, completa.
+- **Logos en `flujo_centralizacion()`:** cada herramienta puede ser un logo (SVG de un trazado, con su color y fondo) o un icono de Material Symbols; los logos van con el proyecto y su origen en FUENTES.md.
+- **`brain_departamentos()`:** departamentos en círculo alrededor de un centro y un panel de autodiagnóstico por dimensiones de 0 a 3. En la vista de cada participante (identificado por sus siglas), un clic en un departamento lo marca o desmarca como cubierto (círculo rojo e icono blanco; sin marcar, círculo blanco con borde e icono rojos), sin formularios, para evaluar rápido en directo; en la de todos, los cubiertos van en rojo con una insignia con cuántos los cubren y, alrededor, las siglas de quienes lo hacen. En el centro, la información de la compañía como una esfera de notas en 3D que gira, con conexiones que se disparan en rojo y propagan la señal; más cobertura, más disparos (`estilo_centro` 'gris' o 'rojo'; en PDF, un fotograma fijo). Nombres largos en dos líneas. Con `ea_deck.documento(..., pistas=False)` el modo presentación solo enseña el número de slide. Con `colores` (opcional), cada participante lleva su color en las siglas: es una excepción a B1 que se decide en cada deck; sin él, todo en rojo. Con `interactivo=True`: clic en los puntos para fijar niveles, teclas 1 a 9 y 0 para elegir participante, E para editar y H para la barra (ejemplo inventado, imagen PNG de la slide, exportar e importar JSON, vaciar). Guarda en el navegador con su `clave`.
+
+```python
+import ea_interactivo as I
+pieza = I.brain_departamentos(
+    [("ventas", "Ventas", "handshake"), ("marketing", "Marketing", "campaign"), ("producto", "Producto", "science"),
+     ("operaciones", "Operaciones", "precision_manufacturing")],
+    [("contexto", "Contexto", "database", "¿Qué información tiene?", ["Nada", "Documentos sueltos", "Base estable", "Datos conectados"]),
+     ("equipo", "Equipo", "groups", "¿Quién lo usa?", ["Nadie", "Una persona", "Varias", "Todo el equipo"]),
+     ("control", "Control", "verified", "¿Cómo se revisa?", ["No se revisa", "A ojo", "Con fuentes", "Con reglas"])],
+    [("a", "Empresa Alfa", "AL"), ("b", "Empresa Beta", "BE")],
+    interactivo=True, clave="taller-demo", W=1152, H=X.alto_cuerpo(1, False))
+cuerpo = ea_deck.cabecera("01. Diagnóstico", '¿Dónde está hoy el <span class="hl-red">uso</span>?') + pieza
+html = ea_deck.documento("Taller", [ea_deck.slide(cuerpo, 1, 1, "Fuente: sesión", "uso interno")], X.CSS + X.fuente_iconos(), presentar=True)
+```
+
+Un `<script>` dentro de una slide no puede llevar texto entre `==` en claro, porque `ea_deck` lo marca como dato pendiente: la capa interactiva embebe su código y sus datos en base64.
+
 ## Cómo crear una presentación
 
 El ejemplo funciona tal cual (`verificar.py` lo ejecuta en cada comprobación).

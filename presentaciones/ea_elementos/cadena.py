@@ -550,12 +550,14 @@ def catalogo_escenas(columnas=5, W=1100, destacado=None):
     return f'<div style="display:grid;grid-template-columns:repeat({columnas},1fr);gap:12px;width:{W}px">{"".join(out)}</div>'
 
 
-def cadena_isometrica(fases, destacado=None, W=1100, P=10):
+def cadena_isometrica(fases, destacado=None, W=1100, P=10, tam=None):
     """Cadena de valor isométrica: cada fase en su plataforma con una escena en 3D vista desde arriba, unidas por
     una tubería con flechas de flujo. Encima, número y nombre de la fase; debajo, una línea de texto y un dato
     opcional. No es un diagrama fijo: cada fase usa cualquier escena del catálogo (ESCENAS) o una propia.
     fases: [dict(nombre, tipo = clave de ESCENAS o función(k, c), texto, dato=None)]; destacado: índice en rojo.
     P: tamaño de la plataforma en unidades del kit Iso; no se baja de 10, porque las escenas se salen de ella.
+    tam: px del texto bajo cada fase (13 por defecto); el nombre, el número y el dato crecen con él, para cadenas que
+    mandan solas en la slide.
     Cuándo usarlo: abrir un informe o una propuesta presentando la cadena del sector con peso visual (4 a 7 fases).
     Cuándo no: para el análisis detallado por eslabón (usa cadena_capas, que puede ir justo después)."""
     n = len(fases)
@@ -565,6 +567,10 @@ def cadena_isometrica(fases, destacado=None, W=1100, P=10):
     oy_loc = 50 + max(alto - 1.8, 3) * s          # esquina trasera de cada plataforma: solo el alto que hace falta
     ycen = oy_loc + P * _S30 * s                  # centro de las plataformas en pantalla
     H = ycen + P * _S30 * s + .7 * s + 96
+    extra = max(0, (tam or 13) - 13)              # cada px de texto por encima de 13 añade alto a rótulos y dato
+    H += 6 * extra
+    t_nom, t_num, d_num = 14 + extra, 14 + extra, 26 + 2 * extra
+    est_dato = f' style="font-size:{12 + extra}px;padding:{5 + extra // 2}px {10 + extra}px"' if tam else ""
     out, defs, centros = [], [], []
     for i, f in enumerate(fases):
         hot = i == destacado
@@ -591,11 +597,11 @@ def cadena_isometrica(fases, destacado=None, W=1100, P=10):
         hot = i == destacado
         cx, cy = centros[i]
         L.div(cx, 0, slot - 16, f'<div style="display:flex;align-items:center;justify-content:center;gap:8px">'
-              f'<span class="nb" style="width:26px;height:26px;font-size:14px;border-radius:50%;{"" if hot else "background:var(--fg1);"}">{i + 1}</span>'
-              f'<b style="font-size:14px;color:{RED if hot else FG1};line-height:1.15">{E(f["nombre"])}</b></div>', anchor="middle")
-        yb = cy + P * _S30 * s + .7 * s + 12
-        L.div(cx, yb, slot - 24, f'<div style="font-size:13px;line-height:1.35;color:var(--fg2)">{md(f.get("texto", ""))}</div>'
-              + (f'<div style="margin-top:6px"><span class="pl {"pl-red" if hot else "pl-neutral"}">{E(f["dato"])}</span></div>' if f.get("dato") else ""),
+              f'<span class="nb" style="width:{d_num}px;height:{d_num}px;font-size:{t_num}px;border-radius:50%;{"" if hot else "background:var(--fg1);"}">{i + 1}</span>'
+              f'<b style="font-size:{t_nom}px;color:{RED if hot else FG1};line-height:1.15">{E(f["nombre"])}</b></div>', anchor="middle")
+        yb = cy + P * _S30 * s + .7 * s + 12 + extra
+        L.div(cx, yb, slot - 24, f'<div style="font-size:{tam or 13}px;line-height:1.35;color:var(--fg2)">{md(f.get("texto", ""))}</div>'
+              + (f'<div style="margin-top:{6 + extra}px"><span class="pl {"pl-red" if hot else "pl-neutral"}"{est_dato}>{E(f["dato"])}</span></div>' if f.get("dato") else ""),
               anchor="middle")
     return L.render()
 
