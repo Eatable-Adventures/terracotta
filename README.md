@@ -8,6 +8,20 @@ This folder gives a design agent everything needed to produce on-brand interface
 
 ---
 
+## Add Terracotta to Claude
+
+Terracotta is also a Claude skill. Once you add it, ask Claude for a document, deck or page "with Terracotta".
+
+- **Claude app, one file:** download [`terracotta.skill`](https://github.com/Eatable-Adventures/terracotta/raw/main/dist/terracotta.skill). In [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Upload plugin** and select the file.
+- **Claude app, from this repository:** in [claude.ai/plugins](https://claude.ai/plugins), choose **Add > Add marketplace**, enter `Eatable-Adventures/terracotta`, and add **terracotta**. On Team and Enterprise plans, this option may be limited to owners.
+- **Claude Code:** `claude plugin marketplace add Eatable-Adventures/terracotta`, then `claude plugin install terracotta@eatable-adventures`.
+
+Do not upload the ZIP that GitHub makes from **Code > Download ZIP**: it is over Claude's size limit.
+
+**Maintainers:** after any change to the design system, run `python3 build_skill.py` and commit the result. The skill is a generated copy, so never edit `plugins/` or `dist/` by hand.
+
+---
+
 ## Brand intensity — restrained, intermediate, high
 
 The identity is **not** applied the same way everywhere. There is an expression scale:

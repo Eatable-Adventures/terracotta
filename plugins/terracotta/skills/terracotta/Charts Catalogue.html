@@ -1,0 +1,54 @@
+<!-- Generada por presentaciones/build_nucleo.py. No se edita a mano. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts &amp; Data Visualization · Terracotta</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--fg1);font-family:var(--font-sans);}
+.page{max-width:1080px;margin:0 auto;padding:48px 32px 80px;}
+h1{font-size:38px;font-weight:400;letter-spacing:-.02em;margin:0 0 10px;line-height:1.08;}
+h2{font-size:20px;font-weight:700;margin:40px 0 12px;}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--red);margin-bottom:14px;}
+.lead{font-size:16px;line-height:1.55;color:var(--fg2);max-width:70ch;margin:0;}
+.reglas{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+.reglas li{background:var(--surface-fill);border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.45;color:var(--fg2);}
+.reglas b{color:var(--fg1);}
+.ms-c{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;}
+.m{display:inline-flex;align-items:center;gap:6px;font-size:13px;}
+.m i{width:13px;height:13px;border-radius:3px;display:inline-block;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th{text-align:left;font-size:12px;color:var(--fg3);padding:0 12px 8px 0;border-bottom:1.5px solid var(--fg1);}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--border-2);color:var(--fg2);vertical-align:middle;}
+td b{color:var(--fg1);font-weight:600;}
+a{color:var(--red);}
+code{font-size:13px;}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="eyebrow">Data visualization</div>
+<h1>Charts on <b>one system</b></h1>
+<p class="lead">Every chart in Terracotta comes from one set of pieces: <code>presentaciones/ea_elementos/</code>. The full catalogue, with an example, when to use each piece and when not to, is the <a href="presentaciones/Galer%C3%ADa%20de%20elementos.html">gallery of elements</a>. This page is the index by chart type.</p>
+<h2>Colour rule</h2>
+<ul class="reglas">
+<li><b>One series:</b> neutral grey, and the element the message is about in EAV Red. Never everything in red.
+<div class="ms-c"><span class="m"><i style="background:#BC2D29"></i>Focus · --chart-1</span><span class="m"><i style="background:#DCD6CC"></i>Neutral · --chart-neutral</span></div></li>
+<li><b>Categories of one family:</b> the red ramp, dark to light.
+<div class="ms-c"><span class="m"><i style="background:#7A1217"></i>--ramp-1</span><span class="m"><i style="background:#A3201E"></i>--ramp-2</span><span class="m"><i style="background:#BC2D29"></i>--ramp-3</span><span class="m"><i style="background:#DE5A55"></i>--ramp-4</span><span class="m"><i style="background:#EFA39F"></i>--ramp-5</span></div></li>
+<li><b>Two things of a different nature</b> (us against a benchmark): red and dark grey.</li>
+<li><b>Status:</b> green only for validation and status pieces. Yellow only as the light point and in the traffic light. Orange only inside the brand gradient.</li>
+</ul>
+<h2>Chart types</h2>
+<table><tr><th>Type</th><th>Use it for</th><th>Piece, in the gallery</th><th>Panel</th></tr>
+<tr><td><b>KPI tiles</b></td><td>One number, its change and its trend</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#cifra_delta"><code>cifra_delta()</code></a></td><td><a href="preview/chart-kpi.html">Card</a></td></tr><tr><td><b>Bar chart</b></td><td>Compare categories or periods</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#columnas"><code>columnas()</code></a></td><td><a href="preview/chart-bar.html">Card</a></td></tr><tr><td><b>Horizontal bars</b></td><td>Ranked lists with long labels</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#barras_ranking"><code>barras_ranking()</code></a></td><td><a href="preview/chart-hbar.html">Card</a></td></tr><tr><td><b>Line chart</b></td><td>Trend over time</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#linea"><code>linea()</code></a></td><td><a href="preview/chart-line.html">Card</a></td></tr><tr><td><b>Area chart</b></td><td>Volume over time, by part</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#area_apilada"><code>area_apilada()</code></a></td><td><a href="preview/chart-area.html">Card</a></td></tr><tr><td><b>Donut</b></td><td>Part of a whole, up to five segments</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#donut"><code>donut()</code></a></td><td><a href="preview/chart-donut.html">Card</a></td></tr><tr><td><b>Stacked bars</b></td><td>Composition by group</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#barras_apiladas"><code>barras_apiladas()</code></a></td><td><a href="preview/chart-stacked.html">Card</a></td></tr><tr><td><b>Funnel</b></td><td>Successive stages of a filter</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#embudo"><code>embudo()</code></a></td><td><a href="preview/chart-funnel.html">Card</a></td></tr><tr><td><b>Progress vs target</b></td><td>How far from the goal</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#bala"><code>bala()</code></a></td><td><a href="preview/chart-progress.html">Card</a></td></tr><tr><td><b>Heatmap</b></td><td>Intensity across two dimensions</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_calor"><code>mapa_calor()</code></a></td><td><a href="preview/chart-heatmap.html">Card</a></td></tr><tr><td><b>Sunburst</b></td><td>Nested hierarchy, two rings</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#sunburst"><code>sunburst()</code></a></td><td><a href="preview/chart-sunburst.html">Card</a></td></tr><tr><td><b>Timeline / Gantt</b></td><td>Phases, dates and today</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#gantt"><code>gantt()</code></a></td><td><a href="preview/chart-timeline.html">Card</a></td></tr><tr><td><b>Radar</b></td><td>Profile against several criteria</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#radar"><code>radar()</code></a></td><td><a href="preview/chart-radar.html">Card</a></td></tr><tr><td><b>Scatter / bubble</b></td><td>Two variables per element</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#dispersion"><code>dispersion()</code></a></td><td><a href="preview/chart-scatter.html">Card</a></td></tr><tr><td><b>Waterfall</b></td><td>Bridge between two values</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#cascada"><code>cascada()</code></a></td><td><a href="preview/chart-waterfall.html">Card</a></td></tr><tr><td><b>Treemap</b></td><td>Share of a total, up to 15 parts</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#treemap"><code>treemap()</code></a></td><td><a href="preview/chart-treemap.html">Card</a></td></tr><tr><td><b>Sankey</b></td><td>Flows from sources to destinations</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#sankey"><code>sankey()</code></a></td><td><a href="preview/chart-sankey.html">Card</a></td></tr></table>
+<h2>Maps</h2>
+<table><tr><th>Type</th><th>Use it for</th><th>Piece, in the gallery</th><th>Panel</th></tr>
+<tr><td><b>Hub network</b></td><td>Where the actors are, in groups</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_actores"><code>mapa_actores()</code></a></td><td><a href="preview/map-hubs.html">Card</a></td></tr><tr><td><b>Coverage</b></td><td>Presence by country, up to three states</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_coropletico"><code>mapa_coropletico()</code></a></td><td><a href="preview/map-coverage.html">Card</a></td></tr><tr><td><b>Choropleth</b></td><td>One value per country</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_coropletico"><code>mapa_coropletico()</code></a></td><td><a href="preview/map-choropleth.html">Card</a></td></tr><tr><td><b>Region focus</b></td><td>One value per country, within a region</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_coropletico"><code>mapa_coropletico()</code></a></td><td><a href="preview/map-region.html">Card</a></td></tr><tr><td><b>Bubble map</b></td><td>Amounts by place, proportional area</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_burbujas"><code>mapa_burbujas()</code></a></td><td><a href="preview/map-bubbles.html">Card</a></td></tr><tr><td><b>Flow map</b></td><td>From one origin to several destinations</td><td><a href="presentaciones/Galer%C3%ADa%20de%20elementos.html#mapa_flujos"><code>mapa_flujos()</code></a></td><td><a href="preview/map-flows.html">Card</a></td></tr></table>
+<p class="lead" style="margin-top:16px">In decks and static documents, use these pieces. In live apps, <code>maps-brand.js</code> draws the same maps in the browser: see <a href="Maps%20Catalogue.html">Maps Catalogue</a>.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,300,0,0">
+<style>
+  html,body{margin:0;background:#fff;color:var(--fg1);font-family:var(--font-sans);}
+  .wrap{padding:24px 32px;display:flex;flex-direction:column;gap:14px;max-width:520px;}
+  .field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg2);margin-bottom:6px;}
+  .search{position:relative;}
+  .search .material-symbols-outlined{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--fg4);}
+  .search input{width:100%;padding:11px 14px 11px 42px;border:1px solid var(--input);border-radius:var(--radius-pill);font-size:14px;font-family:var(--font-sans);box-sizing:border-box;color:var(--fg1);}
+  input,select{font-family:var(--font-sans);}
+  input::placeholder{color:var(--fg4);}
+  .row{display:flex;gap:10px;}
+  input.text,select.sel{padding:10px 13px;border:1px solid var(--input);border-radius:var(--radius-md);font-size:14px;box-sizing:border-box;background:#fff;color:var(--fg1);}
+  input.text{flex:1;}
+  input:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(188,45,41,.15);}
+  select.sel{width:180px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="field search">
+    <span class="material-symbols-outlined">search</span>
+    <input placeholder="Search projects, hubs, partners…">
+  </div>
+  <div class="field">
+    <label>Technology</label>
+    <div class="row">
+      <input class="text" placeholder="e.g. precision fermentation">
+      <select class="sel"><option>All sectors</option><option>Agritech</option><option>Innovative food</option></select>
+    </div>
+  </div>
+</div>
+</body>
+</html>

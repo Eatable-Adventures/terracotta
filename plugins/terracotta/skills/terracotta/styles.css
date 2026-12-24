@@ -1,0 +1,9 @@
+/* =========================================================================
+   Eatable Adventures — styles.css
+   Single entry point for the design system. Consumers can link this one
+   file to get every token, the Rubik type system, and the modular grid.
+   Brand: "The Beating Heart of Food Innovation" — warm creams + EAV Red,
+   Rubik, rounded surfaces, restrained energy (pulse · rhythm · impact).
+   ========================================================================= */
+@import url('colors_and_type.css');
+@import url('grid.css');
