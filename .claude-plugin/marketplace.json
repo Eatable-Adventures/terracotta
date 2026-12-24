@@ -1,0 +1,12 @@
+{
+  "name": "eatable-adventures",
+  "description": "Claude skills from Eatable Adventures",
+  "owner": { "name": "Eatable Adventures" },
+  "plugins": [
+    {
+      "name": "terracotta",
+      "source": "./plugins/terracotta",
+      "description": "The Eatable Adventures design system: colours, Rubik type, charts, maps, decks and tone of voice."
+    }
+  ]
+}

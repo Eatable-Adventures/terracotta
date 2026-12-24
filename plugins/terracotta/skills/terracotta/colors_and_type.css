@@ -1,0 +1,321 @@
+/* =========================================================================
+   Eatable Adventures — Brand Design System
+   colors_and_type.css — design tokens
+   ─────────────────────────────────────────────────────────────────────────
+   POSITIONING: "The Beating Heart of Food Innovation."
+   The visual system is born from the heartbeat — PULSE · RHYTHM · IMPACT.
+   Warm, human, premium without arrogance. Operational clarity, contained
+   energy, real humanity. Ink + warm creams + EAV Red, set in Rubik.
+
+   APP / PRODUCT INTENSITY: "Restrained expression" — white & cream grounds,
+   Rubik, structure and subtle red accents. Loud radial gradients are held
+   for hero/brand moments; in product UI energy is carried by the CTA pulse,
+   the cream module, and the yellow light point used as a precise accent.
+   Pair this file with grid.css.
+   ========================================================================= */
+
+/* ---- Webfont: Rubik is the ONLY type family. No secondary typeface. -------
+   Light(300) · Regular(400) · Medium(500) · Bold(700) · Extrabold(800), + italics.
+   A system-mono is kept ONLY as a functional fallback for code/tabular data —
+   it is not a brand face. */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400;1,500&display=swap');
+
+:root {
+  /* ===== TYPE FAMILIES ================================================== */
+  --font-sans:  'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: var(--font-sans);          /* alias — there is only Rubik */
+  --font-mono:  ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* code/data only */
+  --font-feature-settings: normal;
+
+  /* =====================================================================
+     COLOR — the EAV palette. Two mother colors (EAV Red + EAV Cream)
+     expand into a warm, functional system. Hex is the source of record
+     for screen; CMYK lives in the brandbook for print.
+     ===================================================================== */
+
+  /* ---- PRIMARY colors ---- */
+  --paper:    #FFFFFF;   /* WHITE — the most predominant color; air & clarity */
+  --cream:    #FFF9EE;   /* EAV CREAM — highlighted blocks, editorial grounds */
+  --red:      #BC2D29;   /* EAV RED — the brand's representative color         */
+  --black:    #1E1E1E;   /* EAV BLACK — footers & typography                   */
+
+  /* ---- SECONDARY colors ---- */
+  --dark-cream: #F5EACE;  /* EAV DARK CREAM — secondary gradients, soft wells  */
+  --light-grey: #FAFAFA;  /* EAV LIGHT GREY — consulting grounds               */
+  --grey:       #E8E8E8;  /* EAV GREY — consulting blocks & dividers           */
+  --yellow:     #FFA103;  /* EAV YELLOW — the LIGHT POINT only                 */
+  --orange:     #DE5533;  /* EAV ORANGE — gradient transition only            */
+  --burgundy:   #450E14;  /* EAV BURGUNDY — closings, CTAs, depth              */
+
+  /* ---- Warm-neutral TEXT ramp (derived; tuned warm to sit on cream) ---- */
+  --fg1: #1E1E1E;   /* primary text — EAV Black              */
+  --fg2: #574E48;   /* secondary text — warm dark taupe       */
+  --fg3: #857B72;   /* muted / captions — warm grey           */
+  --fg4: #ABA197;   /* faint meta / placeholder               */
+
+  /* ---- SURFACES ---- */
+  --bg:            #FFFFFF;
+  --surface:       #FFFFFF;
+  --surface-cream: #FFF9EE;   /* highlighted / editorial block ground  */
+  --surface-sand:  #F5EACE;   /* dark-cream well, soft fill            */
+  --surface-grey:  #FAFAFA;   /* neutral consulting ground            */
+  --surface-fill:  #F3F3F3;   /* chips / wells / support blocks — neutral faint */
+
+  /* ---- RULES & BORDERS — soft warm hairlines; the ink keyline is reserved
+         for structural emphasis, not every divider ---- */
+  --border-1: #E8E8E8;        /* default divider — EAV Grey            */
+  --border-2: #F0ECE3;        /* faint, cream-tinted divider          */
+  --border:   #E8E8E8;        /* alias                                 */
+  --rule:     #1E1E1E;        /* structural ink keyline (used sparingly) */
+  --input:    #DCD6CC;        /* input border — warm                   */
+
+  /* ===== BRAND semantic ================================================ */
+  --brand:        #BC2D29;    /* EAV Red — identity, active, links, focus */
+  --brand-strong: #9C231F;    /* pressed red (red→burgundy direction)     */
+  --brand-deep:   #450E14;    /* burgundy — depth / closing               */
+  --brand-fg:     #FFFFFF;    /* paper text on red                        */
+  --brand-tint:   #F8E5E2;    /* faintest red wash — active row, sparingly */
+  --light-point:  #FFA103;    /* the yellow pulse accent                  */
+
+  /* ===== GRADIENTS =====================================================
+     Restrained set for product UI: the CTA pulse + the secondary cream.
+     The loud radial Yellow→Burgundy brand gradient is provided for hero /
+     brand pieces only — never as app chrome. ============================ */
+  /* 1 — Main brand gradient (HERO / brand moments only). Radial, all stops 100%. */
+  --gradient-brand: radial-gradient(120% 120% at 18% 115%,
+                      #FFA103 0%, #DE5533 32%, #BC2D29 62%, #450E14 100%); /* @kind color */
+  /* 2 — CTA "pulse": a soft same-color expansion (parallel shadow, 75%). */
+  --pulse-red:   0 0 0 0 rgba(188,45,41,0.0);
+  --pulse-red-on: 0 6px 22px rgba(188,45,41,0.34);
+  /* 3 — Secondary gradient: a clean, soft cream pause — for product surfaces. */
+  --gradient-cream: radial-gradient(135% 120% at 12% 8%, #FFFFFF 0%, #FFF9EE 48%, #F5EACE 100%); /* @kind color */
+  /* The yellow light point as a positionable radial glow. */
+  --gradient-lightpoint: radial-gradient(circle, rgba(255,161,3,0.55) 0%, rgba(255,161,3,0.0) 70%); /* @kind color */
+
+  /* ===== shadcn SEMANTIC TOKENS (full hsl colors) ===================== */
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 12%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 12%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 12%);
+  --primary: hsl(2 64% 45%);               /* EAV Red — primary actions */
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(40 38% 95%);            /* cream fill */
+  --secondary-foreground: hsl(0 0% 12%);
+  --muted: hsl(40 50% 97%);                /* cream */
+  --muted-foreground: hsl(24 8% 48%);      /* warm muted */
+  --accent: hsl(2 64% 45%);                /* EAV Red */
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(2 64% 45%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border-hsl: hsl(0 0% 91%);
+  --ring: hsl(2 64% 45%);                  /* red focus ring */
+  --radius: 10px;                          /* ROUNDED — brandbook cards/boxes */
+
+  /* ===== CHARTS & DATA VISUALIZATION ===================================
+     One rule for every chart, in decks and in apps. One series: neutral grey,
+     with the element the message is about in red. Categories of one family:
+     the red ramp. Two things of a different nature: red and dark grey.
+     Yellow only as the light point, orange only inside the brand gradient.
+     Pieces and catalogue: presentaciones/ea_elementos/, Charts Catalogue.html ===== */
+  --chart-1: #BC2D29;   /* focus: what the message is about */
+  --chart-2: #7A1217;   /* other categories of the family   */
+  --chart-3: #DE5A55;
+  --chart-4: #EFA39F;
+  --chart-5: #A3201E;
+  --chart-neutral:   #DCD6CC;  /* everything that is not the focus */
+  --chart-reference: #857B72;  /* a benchmark or a second nature   */
+  --chart-axis:      #1E1E1E;  /* axes, text, reference            */
+
+  /* Canonical red ramp, dark to light: funnel and ordinal levels in one hue */
+  --ramp-1: #7A1217;
+  --ramp-2: #A3201E;
+  --ramp-3: #BC2D29;
+  --ramp-4: #DE5A55;
+  --ramp-5: #EFA39F;
+  /* Status colours: only for validation and status pieces, never for brand or series */
+  --validacion:     #2F7D4A;  /* validated, favourable, approved */
+  --estado-ok:      var(--validacion);
+  --estado-riesgo:  var(--yellow);
+  --estado-bloqueo: var(--red);
+
+  /* ===== ELEVATION — soft & warm. Flat at rest; lift only when floating. */
+  --shadow-sm: 0 1px 2px rgba(30,30,30,0.05);
+  --shadow:    0 2px 8px rgba(30,30,30,0.06);
+  --shadow-md: 0 10px 28px -12px rgba(30,30,30,0.18);
+  --shadow-lg: 0 22px 48px -16px rgba(69,14,20,0.22);
+
+  /* ===== RADII — rounded (brandbook: cards/boxes/pills round) ========= */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+  --radius-full: 999px;
+
+  /* ===== SPACING — 8px baseline grid (4 = half-step) ================== */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+
+  /* ===== TYPE SCALE — Rubik. Hierarchy = weight + size + position.
+     A screen-friendly scale (base 16) that preserves the brandbook's
+     proportional relationships: eyebrow < body < subtitle < headline. */
+  --t-eyebrow: 12px;   /* uppercase, tracked, Regular        */
+  --t-xs:   13px;      /* meta / caption                     */
+  --t-sm:   14px;      /* dense UI body                      */
+  --t-base: 16px;      /* body                               */
+  --t-md:   18px;      /* subtitle / lead                    */
+  --t-lg:   22px;      /* h3                                 */
+  --t-xl:   28px;      /* h2 / headline                      */
+  --t-2xl:  36px;      /* h1                                 */
+  --t-3xl:  46px;      /* display                            */
+  --t-4xl:  60px;      /* poster                             */
+  --t-5xl:  76px;      /* big poster / hero claim            */
+
+  /* Legacy semantic aliases (kept so existing markup resolves) */
+  --text-page-title: var(--t-2xl);
+  --text-section:    var(--t-xl);
+  --text-card-title: var(--t-sm);
+  --text-body:       var(--t-base);
+  --text-sm:         var(--t-xs);
+  --text-meta:       12px;
+  --text-micro:      11px;
+  --text-label:      11px;
+
+  /* ---- Compatibility aliases for the previous (Swiss) token names ----
+     so any markup or kit referencing them still resolves to brand values. */
+  --ink:        #1E1E1E;
+  --black-hover:#000000;
+  --red-strong: #9C231F;
+  --paper-2:    #FFF9EE;
+  --n-0:#FFFFFF; --n-50:#FAFAFA; --n-100:#F3F3F3; --n-200:#E8E8E8;
+  --n-300:#DCD6CC; --n-400:#ABA197; --n-500:#857B72; --n-600:#574E48;
+  --n-800:#2C2A28; --n-900:#1E1E1E;
+  --surface-muted: #FFF9EE;
+  --surface-warm:  #FFF9EE;
+  --brand-amber:   #FFA103;
+  --brand-hover:   #9C231F;
+}
+
+/* =========================================================================
+   SEMANTIC ELEMENT STYLES — Rubik hierarchy.
+   Headlines are Rubik REGULAR (400) with BOLD (700) fragments for emphasis,
+   set with an initial capital and the rest lowercase, flush-left. One word
+   in a headline may be highlighted in red (.hl-red) — restrained, headlines
+   only, never body. Use <b>, <strong>, or .hl to bold a fragment.
+   ========================================================================= */
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: var(--font-feature-settings);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: var(--fg1);
+  background: var(--bg);
+}
+
+/* Headlines: Regular weight; emphasis comes from a bold fragment, not the
+   whole line. */
+h1, .h1 {
+  font-size: var(--t-2xl);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+h2, .h2 {
+  font-size: var(--t-xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  margin: 0;
+}
+h3, .h3 {
+  font-size: var(--t-lg);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  margin: 0;
+}
+h4, .h4 {
+  font-size: var(--t-md);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  margin: 0;
+}
+/* The bold fragment inside a Regular headline. */
+h1 b, h2 b, h3 b, .h1 b, .h2 b, .h3 b,
+.hl { font-weight: 700; }
+/* One red-highlighted word — headlines only, sparingly. */
+.hl-red { color: var(--red); font-weight: 700; }
+
+p, .body {
+  font-size: var(--t-base);
+  line-height: 1.55;
+  color: var(--fg1);
+}
+p b, .body b, p strong { font-weight: 700; }   /* bold highlights in body */
+
+/* Long-form reading: Light body with Medium highlights. */
+.longform, .longform p { font-weight: 300; }
+.longform b, .longform strong { font-weight: 500; }
+
+.lead, .subtitle {
+  font-size: var(--t-md);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--fg2);
+}
+.muted { font-size: var(--t-base); color: var(--fg3); }
+.meta  { font-size: var(--text-meta); color: var(--fg3); line-height: 1.4; }
+
+/* Tabular numerals for data tables / metrics (Rubik supports tnum). */
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+
+/* Eyebrow — Rubik Regular, UPPERCASE, tracked. Sits above the headline.
+   May be ink or red. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--t-eyebrow);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--fg1);
+}
+.eyebrow-red { color: var(--red); }
+
+/* Label — small UPPERCASE Bold marker for fields/column heads. */
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--fg1);
+}
+
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+
+/* Links: ink with a red underline marker, or plain red. */
+a.link {
+  color: var(--fg1);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 1px;
+  transition: color .15s ease;
+}
+a.link:hover { color: var(--red); }
+
+/* A soft warm divider (default) and the structural ink keyline (emphasis). */
+.divider { border: 0; border-top: 1px solid var(--border-1); }
+.keyline { border: 0; border-top: 2px solid var(--rule); }
+
+/* The yellow LIGHT POINT — a precise pulse accent. Place over white, cream
+   or photography only; signals, never decorates. */
+.light-point {
+  width: 14px; height: 14px; border-radius: 999px;
+  background: var(--yellow);
+  box-shadow: 0 0 0 6px rgba(255,161,3,0.18), 0 0 22px 6px rgba(255,161,3,0.55);
+}
