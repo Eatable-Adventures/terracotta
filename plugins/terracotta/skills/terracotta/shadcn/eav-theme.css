@@ -37,7 +37,7 @@
   --secondary: hsl(40 38% 95%);          /* cream fill              */
   --secondary-foreground: hsl(0 0% 12%);
   --muted: hsl(40 50% 97%);              /* cream                   */
-  --muted-foreground: hsl(24 8% 48%);    /* warm muted (--fg3)      */
+  --muted-foreground: hsl(28 8% 41%);    /* warm muted (--fg3)      */
   --accent: hsl(40 38% 95%);             /* cream hover ground      */
   --accent-foreground: hsl(2 64% 45%);   /* red on cream            */
   --destructive: hsl(2 64% 45%);         /* EAV Red doubles as error*/

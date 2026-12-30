@@ -12,7 +12,7 @@ Idioma: todas las etiquetas fijas salen en el idioma del deck (idioma="es" por d
 Lo demás (contenido de cada slide) se escribe encima con las variables de Terracotta.
 Uso: ver README.md de esta carpeta. Todo queda embebido en base64 (HTML autocontenido, sin red).
 """
-import base64, html, pathlib, re
+import base64, datetime, html, pathlib, re
 
 AQUI = pathlib.Path(__file__).resolve().parent
 DS = AQUI.parent                       # 03. Recursos/EA Design System
@@ -210,11 +210,15 @@ def portadilla(numero, titulo, subtitulo="", foto=None, visual_html=None):
             f'<img class="pd-logo" src="{LOGO_SVG}" alt="Eatable Adventures">{tarjeta}</section>')
 
 
-def portada(linea1, linea2, subtitulo, realizado_para, equipo, fecha, clasificacion=None, anio=2026, idioma="es"):
+def portada(linea1, linea2, subtitulo, realizado_para, equipo, fecha, clasificacion=None, anio=None, idioma="es"):
     """linea1: tipo de entregable. linea2: cliente o proyecto. Máx. ~22 caracteres por línea, en frase normal (no mayúsculas).
     subtitulo: una línea, bloques separados por ' · ', sin punto final. fecha: mes con mayúscula inicial y año ('Octubre 2026').
     equipo: las personas reales del proyecto (texto o lista, una por línea); «Delivery Excellence» solo si se pide para
-    un deck concreto. Las etiquetas y el copyright salen en el idioma del deck."""
+    un deck concreto. Las etiquetas y el copyright salen en el idioma del deck.
+    anio: el del copyright; si no se da, el de `fecha` y, si no lleva año, el actual."""
+    if anio is None:
+        en_fecha = re.findall(r"\b20\d{2}\b", str(fecha))
+        anio = en_fecha[-1] if en_fecha else datetime.date.today().year
     t = TXT[idioma]
     lineas = equipo if isinstance(equipo, (list, tuple)) else [equipo]
     eq = "<br>".join(E(x) for x in lineas)
@@ -267,7 +271,7 @@ body.presentando .slide:not(.actual){display:none;}
 body.presentando .slide.actual{position:fixed;left:50%;top:50%;margin:0;box-shadow:none;
 transform:translate(-50%,-50%) scale(var(--escala,1));transform-origin:center center;}
 }
-.pres-ayuda{position:fixed;right:16px;bottom:14px;font:500 12px Rubik,sans-serif;color:#857B72;background:rgba(255,255,255,.9);
+.pres-ayuda{position:fixed;right:16px;bottom:14px;font:500 12px Rubik,sans-serif;color:#70675F;background:rgba(255,255,255,.9);
 padding:6px 10px;border-radius:8px;z-index:50;transition:opacity .4s;}
 body.presentando .pres-ayuda{background:rgba(30,30,30,.85);color:#CFC8C0;}
 .pres-ayuda.fuera{opacity:0;pointer-events:none;}

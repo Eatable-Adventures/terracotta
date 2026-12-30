@@ -2,7 +2,7 @@
    Brand map renderers on real geometry (world-atlas TopoJSON via d3-geo).
    Requires d3 + topojson-client loaded first. Exposes window.EAMaps. */
 (function(){
-const P={red:'#BC2D29',orange:'#DE5533',burgundy:'#450E14',yellow:'#FFA103',darkCream:'#F5EACE',cream:'#FFF9EE',grey:'#E8E8E8',lightGrey:'#FAFAFA',black:'#1E1E1E',fg2:'#574E48',fg3:'#857B72',fg4:'#ABA197',border:'#DCD6CC'};
+const P={red:'#BC2D29',orange:'#DE5533',burgundy:'#450E14',yellow:'#FFA103',darkCream:'#F5EACE',cream:'#FFF9EE',grey:'#E8E8E8',lightGrey:'#FAFAFA',black:'#1E1E1E',fg2:'#574E48',fg3:'#70675F',fg4:'#ABA197',border:'#DCD6CC'};
 P.soft='#DE5A55';P.fill='#F3EFE7';P.dark='#7A1217'; // la misma regla de color que los gráficos: rampa de rojos sobre neutros
 const RANK=[P.red,P.dark,P.soft,'#EFA39F','#A3201E'];
 const ATLAS='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';

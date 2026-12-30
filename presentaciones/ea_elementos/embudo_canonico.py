@@ -16,7 +16,7 @@ import html
 RAMP = ["#7A1217", "#A3201E", "#BC2D29", "#DE5A55", "#EFA39F"]   # relleno, oscuro a claro
 RIM  = ["#5A0C10", "#80171A", "#9C231F", "#C23F3B", "#DC8581"]   # elipse superior (borde)
 TXT  = ["#FFFFFF", "#FFFFFF", "#FFFFFF", "#FFFFFF", "#5A0C10"]   # número dentro del disco
-RED, GRAPHITE, MIST, INK, FG3 = "#BC2D29", "#6B6B6B", "#D9D4CE", "#1E1E1E", "#857B72"
+RED, GRAPHITE, MIST, INK, FG3 = "#BC2D29", "#6B6B6B", "#D9D4CE", "#1E1E1E", "#70675F"
 
 CX, MAXW, MINW = 265, 340, 120        # eje del embudo y anchos (px, lienzo 800 de ancho)
 H, RY, PITCH = 68, 10, 80             # alto del disco, radio vertical de la elipse, paso entre discos
