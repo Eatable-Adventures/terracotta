@@ -1,7 +1,6 @@
 ---
 name: terracotta
-description: Use this skill (Terracotta — the Eatable Adventures design system) to generate well-branded interfaces and assets for Eatable Adventures (the operating system for food innovation — "The Beating Heart of Food Innovation"), for production or throwaway prototypes/mocks. Contains the brand's colors, Rubik type, gradients, light point, assets, components and an app-shell template.
-user-invocable: true
+description: Terracotta, the Eatable Adventures design system. Use it to create, restyle or review anything visual for Eatable Adventures or its clients - decks, reports, proposals, one-pagers, Word, Google Docs and PowerPoint files, dashboards, charts, maps, web pages, apps and prototypes - and whenever the user mentions Terracotta, Eatable Adventures branding, "The Beating Heart of Food Innovation" or "estilo Eatable". Contains the brand colors, Rubik type, gradients, components, app-shell, Word, PowerPoint and A4 templates, tone of voice, and a Python toolkit with 162 visual elements for HTML and PDF decks.
 ---
 
 Read the `README.md` file within this skill, and explore the other available files (`DESIGN.md`, `colors_and_type.css`, `grid.css`, `assets/`, `preview/`, `Brand Foundations.html`, `Navigation Guidelines.html`, `templates/app-shell/`, `templates/documents/` for Word, PowerPoint and A4, `presentaciones/` for HTML decks, `charts/funnel.md` for funnels).

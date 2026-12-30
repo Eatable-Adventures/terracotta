@@ -1,0 +1,162 @@
+columnas|Columns|1 series, 3 to 10 categories or periods
+barras_ranking|Ranked bars|1 series, 5 to 15 items with long labels
+barras_agrupadas|Grouped columns|2 or 3 series in 3 to 6 categories
+barras_apiladas|100% stacked bars|3 to 6 parts in 2 to 8 rows
+piruletas|Lollipop|1 series of similar values, optional reference
+pictograma|Pictogram|A percentage as x out of 10, 20 or 100 figures
+pareto|Pareto|1 series of causes with its running total
+comparador_unidad|Unit cost comparison|Cost per unit of each option against a reference
+barras_variacion|Variation bars|Positive and negative changes per item
+embudo|Disc funnel|3 to 6 stages of a filter with their count
+linea|Lines with a focus series|1 to 4 series over 5 or more periods
+area_apilada|Stacked areas|2 to 4 parts of a total over time
+pendiente|Slope|3 to 8 items at two moments
+cascada|Waterfall|Start value, 3 to 8 changes and end value
+sparkline|Sparkline|One short series, no axes
+curva_s|Adoption S-curve|Options placed on the adoption phases of a technology
+abanico|Scenario fan|Past series plus low, central and high scenarios
+bump|Ranking over time|Positions of 4 to 8 actors over 3 or more periods
+pequenos_multiplos|Small multiples|4 to 12 short series on one scale
+donut|Donut|2 to 5 parts of a total with a central figure
+waffle|Waffle|One percentage over 100 cells
+treemap|Treemap|5 to 15 parts of a total
+marimekko|Marimekko|Size per column and share per segment
+sankey|Sankey|Volume flows between two classifications
+sunburst|Sunburst|A total with two levels
+barra_desglose|Bar with breakdown|Parts of a total with one opened up
+anillo_categorias|Category ring|Items grouped in 2 to 5 categories with a status
+radar|Radar|1 or 2 profiles on 5 to 8 criteria
+mancuerna|Dumbbell|Two values per row, such as current and target
+bala|Progress to target|3 to 6 KPIs with value, target and maximum
+tornado|Tornado|Low and high result per model variable
+rangos|Ranges (football field)|Minimum and maximum per method on one axis
+indicador|Gauge|One progress KPI with a target
+barra_dividida|Diverging bar (Likert)|Answers on an agreement scale per statement
+dimensionamiento|Top-down sizing|From total market to reachable in 3 to 5 steps
+deslizadores|Rating sliders|Qualitative ratings from 0 to 1 with the reason
+benchmark_rango|Benchmark in range|Our value between the worst and best comparable
+criterios_puntos|Criteria with points per actor|Criteria by importance and each actor's score
+barras_objetivo|Bars against target|3 to 8 options with a target line
+barras_duelo|Two-bar duel|Reference and target of one KPI
+regleta_objetivo|Scale with target zone|A negotiable value or range on a scale
+escala_log|Logarithmic scale|Alternatives that span orders of magnitude
+dispersion|Scatter and bubbles|5 to 20 items on two numeric variables
+mapa_calor|Heatmap|A matrix of values from 4 × 4 to 10 × 12
+histograma|Histogram|Counts per band with one mark
+cajas|Box plot|Observations per group, such as trials or panels
+red_nodos|Node network|Actors and their relations
+mapa_burbujas|Bubble map|One value per place, proportional area
+mapa_flujos|Flow map|One origin and 2 to 12 weighted destinations
+mapa_coropletico|Choropleth map|One value per country in a region
+mapa_madurez|Maturity map (TRL)|Items by maturity band and evidence lane
+matriz_2x2|2 × 2 matrix|Items on two qualitative axes with quadrants
+venn|Venn|2 or 3 conditions and their overlap
+circulos_concentricos|Concentric circles (TAM, SAM, SOM)|2 to 4 nested levels with their figure
+radial|Hub and spoke|A centre and 4 to 8 components
+piramide|Pyramid|3 to 5 hierarchical levels
+capas|Layer stack|3 to 6 layers that rest on each other
+balanza|Balance|Arguments for and against, or two alternatives
+lienzo_negocio|Business model canvas|The nine boxes of the canvas
+mapa_alcance|Scope map|Options per dimension: in, partly in or out
+dafo|SWOT|Strengths, weaknesses, opportunities and threats
+cinco_fuerzas|Five forces|Intensity and reason of the five forces
+nucleo_dos_lados|Core with two sides|Two options from a shared core, effects per row
+escalera_prioridad|Priority ladder|Up to 3 priority levels with 5 focuses each
+columnas_evolucion|From proven to new|2 to 4 columns: proven, new, who and challenge
+arbol|Issue tree|One question in MECE branches and leaves
+espina_pescado|Fishbone (Ishikawa)|Causes of a problem by category
+organigrama|Organisation chart|People or units in 2 or 3 levels
+formula|Calculation formula|Factors with figure and source joined by operators
+arbol_drivers|Driver tree|One KPI split into factors with value and change
+arbol_tramite|Procedure tree|A yes or no question with a direct route and a long one
+cadena_capas|Layered value chain|4 to 7 links with rows of analysis
+circuito_cadena|Chain circuit|Links with an actor connected by two arrows
+cadena_isometrica|Isometric value chain|4 to 7 phases with scene, text and figure
+escena_iso|Single isometric scene|One scene from the catalogue
+catalogo_escenas|Scene catalogue|All registered scenes with their key
+chevrones|Process chevrons|3 to 6 linear stages, current one marked
+linea_tiempo|Timeline|Dated milestones: past, today and future
+ciclo|Cycle|3 to 6 steps that repeat
+carriles|Swimlane roadmap|Initiatives per lane and period
+escalones|Steps|Rising stages of maturity or ambition
+calendario_calor|Calendar heatmap|Activity per day over months
+linea_tiempo_vertical|Vertical timeline|Milestones with long text
+proceso_carriles|Process by lanes|Steps per owner with handovers
+proceso_flechas|Arrow process with deliverables|3 to 5 steps: what is solved, output and owner
+gantt|Gantt|Phases as dated bars, today and decision
+lista_precedentes|List of precedents|4 to 8 past decisions with their status
+cifra_delta|KPI with change|Figure, change and mini line
+icono_dato|Figure with icon|2 to 4 context figures with an icon
+contadores|Counters|2 to 4 large figures and where they come from
+tarjeta_cifra|Figure card|One figure that labels the message, with text
+tarjeta_kpi|Success KPI card|KPI with target, reference, visual and validation
+panel_kpi|KPI panel|Deciding KPIs on top, conditions below
+fila_parametros|Technical parameter row|3 to 6 starting technical conditions
+ficha_empresa|Company at a glance|Key data, revenue, differentiators, quote and maturity
+ficha_startup|Pre-revenue startup profile|Key data and four text blocks
+categorias_chips|Category map with chips|8 to 30 names in 3 to 9 categories
+mapa_grupos_logos|Candidate map by group|20 to 80 actors with logo in 3 to 7 status groups
+lista_validacion|Validation list with status|4 to 8 points with status and finding
+ficha_finalista|Finalist profile by stage|One finalist: key data and 5 to 10 stages
+ficha_linea|One-line company profile|10 to 20 companies with maturity and a sentence
+tarjeta_actor|Company card|Name, country and type, logo and one sentence
+persona|Person with monogram|Name and role
+ecosistema_logos|Logo ecosystem by group|10 to 70 actors in 2 to 6 groups
+muro_logos|Logo wall|Actors of one segment, name or logo only
+grupo_fichas|Case group|2 to 6 cases with icon, figure and source
+ficha_hipotesis|Hypothesis sheet|What was tested, hypothesis, scored criteria and examples
+tarjetas_salida|Exit cards|2 to 4 scenarios or exits with their scope
+cita|Highlighted quote|One quote with its author
+lista_numerada|Numbered list|3 to 5 recommendations or steps
+aviso|Callout box|One critical assumption or warning
+etiquetas_icono|Icon labels|2 to 4 conditions or capabilities
+antes_despues_imagen|Before and after in images|Two images with a label
+delta|Change chip|One change with a good, neutral or bad tone
+harvey|Harvey balls|A level from 0 to 4
+marca|Yes, partial and no marks|Compliance in cells
+semaforo|Status traffic light|OK, risk or blocked
+barra_progreso|Progress bar|Progress over a known total
+valoracion|Rating dots|A score of n out of 5
+etiqueta_evidencia|Evidence level|A, B or C next to a figure
+chip_nota|Score 0 to 3 with confidence|Score and confidence of a matrix cell
+pill|Status pills|A short status or category label
+icono_caja|Boxed icon|One Material Symbols icon in its box
+llave|Grouping brace|One shared reading for a group of items
+separador|Block separator|Number and title of a block inside the slide
+leyenda|Legend|Series colours, only when direct labels do not fit
+matriz_candidatos|Weighted finalist matrix|2 to 5 candidates on 6 to 12 weighted criteria
+tabla_comparativa|Comparison table|2 to 5 options on 4 to 10 criteria
+tabla_con_barras|Table with bars|Text rows with one numeric column
+tabla_referencia|Table with reference bar|Rows with a bar against target and reference
+tabla_grafica|Graphic table|Total, 100% split and highlights per row
+matriz_puntuacion|Scoring matrix|Options grouped by verdict with scores 0 to 3
+scorecard|Scorecard|Eliminatory and comparative criteria with weight
+tabla_vigilancia|Watch list|Non-priority options with trigger and actors
+tabla_drivers|Market driver table|Drivers with strength and impact per period
+panel_entrevistas|Interview panel|Interviews by perspective and their detail
+tarjetas_miniatura|Miniature cards|2 to 4 conclusions with a miniature of their slide
+mini_barras_objetivo|Mini bars|Up to 3 bars against reference and target
+mini_conteo|Mini count|Up to 10 circles with some marked
+mini_iconos|Mini icons|2 to 4 icons with one word
+mini_escalera|Mini ladder|3 levels with codes
+mini_flechas|Mini process|Up to 4 steps
+mini_bifurcacion|Mini fork|One stage, a cut and two branches
+ranking_logos|Ranking by logo|Actors with their score, recognised by logo
+combo_financiero|Financial metrics (combo)|Revenue, EBITDA and margin over 3 to 6 periods
+score_dimensiones|Score by dimension|One actor on 4 to 8 dimensions and a total
+mapa_actores|Map with actor groups|Actor groups with their countries and a map point
+convergencia|Convergence|3 or 4 causes that lead to one concept
+abanico_foco|Fan from a focus|One focus and 3 to 6 rows of label and text
+arbol_opciones|Option tree|Categories with numbered options explained
+cadena_margen|Chain with margin and captured value|3 to 7 links with margin and client position
+trayecto|Route from today to destination|2 to 4 stages: today, destination and route
+etapas_entregable|Stages with deliverable|3 to 6 stages with timing, work and deliverable
+fases_gates|Phases with gates|2 to 4 phases with timing, actions and gate
+columna_contexto|Context column|Label, 2 or 3 paragraphs and an anchor figure
+bloque|Block with top rule|Title and short text
+columnas_numeradas|Numbered columns with figures|2 to 4 ideas with title, text and figures
+afirmacion_evidencia|Claim and evidence|2 to 4 claims with their quote and author
+columnas_requisitos|Requirement columns|2 to 4 dimensions with requirements, cost and time
+tarjetas_escenario|Scenario cards|2 or 3 scenarios with figure, text and small visual
+grupo_logos|Logo group|Logos or names of one column
+matriz_portfolio|Portfolio map|One actor's products by channel or segment

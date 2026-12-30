@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "../../colors_and_type.css" layer(base);
+@import "../../shadcn/eav-theme.css";
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--fg2);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border-1); --color-input: var(--input); --color-ring: var(--ring);
+  /* Terracotta names, so classes read like the design system */
+  --color-paper: var(--paper); --color-cream: var(--cream); --color-dark-cream: var(--dark-cream);
+  --color-red: var(--red); --color-red-strong: var(--red-strong); --color-tint: var(--brand-tint); --color-burgundy: var(--burgundy);
+  --color-ink: var(--fg1); --color-fg2: var(--fg2); --color-fg3: var(--fg3); --color-fg4: var(--fg4);
+  --color-fill: var(--surface-fill); --color-faint: var(--border-2); --color-light: var(--light-grey);
+  --radius-pill: 999px;
+}
+
+@font-face { font-family: 'Terracotta Icons'; src: url('/fonts/icons.woff2') format('woff2'); font-weight: 300; font-display: block; }
+/* element examples from the presentation layer write icons by name */
+@font-face { font-family: 'Material Symbols Outlined'; src: url('/fonts/icons-elements.woff2') format('woff2'); font-weight: 300; font-display: block; }
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border-1); }
+  html { color-scheme: light; scroll-padding-top: 88px; }
+  body { margin: 0; overflow-x: clip; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  [id] { scroll-margin-top: 88px; }
+}
+@layer components {
+  .icon { font-family: 'Terracotta Icons'; font-weight: 300; font-style: normal; line-height: 1; display: inline-block; flex: none; width: 1em; overflow: hidden; user-select: none; }
+  .prose-t > p { max-width: 68ch; color: var(--fg2); }
+  .prose-t > p + p { margin-top: 12px; }
+  .prose-t a:not([class]), .a { color: var(--red); font-weight: 500; text-decoration: none; }
+  .prose-t a:not([class]):hover, .a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .prose-t > ul { margin: 12px 0 0; padding: 0; list-style: none; max-width: 68ch; display: grid; gap: 8px; }
+  .prose-t > ul > li { position: relative; padding-left: 20px; color: var(--fg2); }
+  .prose-t > ul > li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 9px; background: var(--red); }
+  .prose-t b { color: var(--fg1); font-weight: 500; }
+  code { background: var(--surface-fill); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; overflow-wrap: normal; }
+}
+[data-page] { animation: page-in .18s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes sheet-right { from { transform: translateX(100%); } }
+@keyframes sheet-bottom { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
