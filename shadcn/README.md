@@ -24,7 +24,7 @@ lives in one CSS file. Changing to shadcn is additive, not a rewrite.
 `tailwind.config`), strip the `hsl()` wrapper so the vars hold channels only:
 `--primary: 2 64% 45%;`. Everything else is identical.
 
-Load Rubik (you already have the files in `/fonts`):
+Load Rubik from Google Fonts:
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">

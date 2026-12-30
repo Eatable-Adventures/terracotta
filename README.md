@@ -54,7 +54,7 @@ The palette is born from **EAV Red** and **EAV Cream** and expands into a warm, 
 - **EAV Cream `#FFF9EE`** — highlighted/editorial blocks and product grounds.
 - **EAV Black `#1E1E1E`** — footers and typography (primary text).
 - **Secondary:** Dark Cream `#F5EACE` (secondary gradients), Light Grey `#FAFAFA` & Grey `#E8E8E8` (consulting blocks/dividers), **Yellow `#FFA103` (light point only)**, **Orange `#DE5533` (gradient transition only)**, **Burgundy `#450E14` (closings, CTAs, depth)**.
-- **Warm text ramp (derived):** fg1 `#1E1E1E` · fg2 `#574E48` · fg3 `#857B72` · fg4 `#ABA197`.
+- **Warm text ramp (derived):** fg1 `#1E1E1E` · fg2 `#574E48` · fg3 `#70675F` · fg4 `#ABA197`.
 
 Don't introduce colors outside the approved palette, don't use yellow/orange as hero colors outside the gradient, and don't oversaturate a piece with reds.
 

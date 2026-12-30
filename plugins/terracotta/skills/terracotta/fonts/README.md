@@ -1,26 +1,23 @@
 # Fonts
 
-The Eatable Adventures product uses two Google-hosted families, loaded in-app via `next/font`:
+Terracotta uses one type family: **Rubik**, in weights 300, 400, 500, 700 and 800, plus italics. There is no secondary typeface.
 
-- **Inter** — all UI text. Weights 400 / 500 / 600 / 700. Stylistic sets `cv11` + `ss01` enabled (`font-feature-settings: 'cv11','ss01'`).
-- **IBM Plex Mono** — micro-labels, the `EA` monogram, numeric/system accents. Weights 400 / 500.
-
-`../colors_and_type.css` pulls both from Google Fonts with an `@import`, so HTML output needs no local files.
+- **Apps and web pages:** `../colors_and_type.css` loads Rubik from Google Fonts, so this folder holds no font files. In a Next.js app, `next/font` also works.
+- **Decks and reports:** `../presentaciones/assets/fonts/rubik-latin.woff2` is embedded in every deck, so they work offline.
+- **Code and tabular data:** the system monospace font (`--font-mono`) is a functional fallback, not a brand face.
+- **Icons:** Google Material Symbols (Outlined, weight 300).
 
 ## Going offline
-If you need a self-contained bundle, download the two families (e.g. from fonts.google.com) into this folder as `.woff2`/`.ttf` and replace the `@import` in `colors_and_type.css` with `@font-face` rules:
+
+To use Rubik without Google Fonts, replace the `@import` in `colors_and_type.css` with:
 
 ```css
 @font-face {
-  font-family: 'Inter';
-  src: url('fonts/Inter-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('fonts/IBMPlexMono-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Rubik';
+  src: url('presentaciones/assets/fonts/rubik-latin.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
 }
 ```
 
-Both are open-source (Inter: SIL OFL; IBM Plex Mono: SIL OFL).
+This file covers Latin characters in upright styles. Italics need their own file from Google Fonts. Rubik is open source (SIL OFL).

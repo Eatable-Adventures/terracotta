@@ -35,7 +35,7 @@ Hex is the source of record for screen. Two **mother colors** (EAV Red + EAV Cre
 | EAV Orange | `#DE5533` | gradient **transition** only |
 | EAV Burgundy | `#450E14` | closings, CTAs, depth |
 
-**Warm text ramp (derived):** `--fg1 #1E1E1E · --fg2 #574E48 · --fg3 #857B72 · --fg4 #ABA197`. Borders: `--border-1 #E8E8E8` (default), `--border-2 #F0ECE3` (faint).
+**Warm text ramp (derived):** `--fg1 #1E1E1E · --fg2 #574E48 · --fg3 #70675F · --fg4 #ABA197`. Borders: `--border-1 #E8E8E8` (default), `--border-2 #F0ECE3` (faint).
 
 **Hierarchy rules:** Red is the mark — use as a field/marker, never a soft tint. White carries air & cleanliness. Cream is the editorial block. Yellow is *only* the light point; Orange is *only* a gradient stop; Burgundy is for depth/closings. Don't introduce colors outside this palette.
 
@@ -52,8 +52,9 @@ Hex is the source of record for screen. Two **mother colors** (EAV Red + EAV Cre
 --primary-foreground: hsl(0 0% 100%);
 --secondary: hsl(40 38% 95%);        /* cream fill */
 --muted: hsl(40 50% 97%);            /* cream */
---muted-foreground: hsl(24 8% 48%);  /* warm muted */
---accent: hsl(2 64% 45%);            /* EAV Red */
+--muted-foreground: hsl(28 8% 41%);  /* warm muted */
+--accent: hsl(40 38% 95%);           /* cream hover ground */
+--accent-foreground: hsl(2 64% 45%); /* red on cream */
 --destructive: hsl(2 64% 45%);
 --ring: hsl(2 64% 45%);              /* red focus ring */
 --radius: 10px;                      /* ROUNDED */
@@ -129,7 +130,7 @@ One rule for every chart, in decks and in apps. **One series:** neutral grey (`-
 
 Geography is data, not drawing: render real Natural Earth geometry (world-atlas TopoJSON via d3-geo — `maps-brand.js` wraps it as `EAMaps.load()` + `EAMaps.render.<type>(svgEl, geo)`). **Six types**: hub network · coverage · choropleth · region focus · bubble map · flow map. In decks and static documents they are pieces in `presentaciones/ea_elementos/`; live apps use `maps-brand.js` (`Maps Catalogue.html`). Both follow the chart colour rule.
 
-**Rules:** land EAV Grey with white hairline borders, water paper (cream ground + Dark Cream focus countries for a region); no relief, tiles or gridlines. Natural Earth projection for the world (Antarctica dropped), Mercator fitted to a bounding box for regions. Data layer follows the chart rank: Red (hubs, active, flows) → Orange (partner network) → Burgundy (cities, endpoints); the yellow light point marks headquarters only. Sequential ramps ≤4 classes (Dark Cream → Orange → Red → Burgundy); categorical fills ≤3. Flows are great-circle arcs from one origin at 55%. Labels Rubik 11–12px with a paper/cream halo. Interactive street-level maps (prototypes) use Leaflet + OpenStreetMap with attribution.
+**Rules:** land EAV Grey with white hairline borders, water paper (cream ground + warm grey focus countries for a region); no relief, tiles or gridlines. Natural Earth projection for the world (Antarctica dropped), Mercator fitted to a bounding box for regions. Data layer: Red (hubs, active, flows), light red `--ramp-4` (partner network), Burgundy (cities, endpoints), never orange; the yellow light point marks headquarters only. Sequential ramps ≤4 classes, light to dark in the red ramp (`--ramp-5` → `--ramp-4` → `--ramp-3` → `--ramp-1`); categorical fills ≤3. Flows are great-circle arcs from one origin at 55%. Labels Rubik 11–12px with a paper/cream halo. Interactive street-level maps (prototypes) use Leaflet + OpenStreetMap with attribution.
 
 ---
 
@@ -219,7 +220,7 @@ Full spec with live demos: **`Navigation Guidelines.html`** (cards: `preview/nav
 - [ ] Rounded cards/inputs, pill buttons; CTA pulse on primary actions.
 - [ ] Restrained for product UI; hero gradient reserved for brand moments.
 - [ ] Material Symbols (Outlined, weight 300), functional & secondary; no emoji, no hand-drawn SVG.
-- [ ] Charts follow Red→Orange→Burgundy→Yellow→Dark Cream→Grey→Black.
+- [ ] Charts: one series in neutral grey with the focus in red; categories of one family in the red ramp; two natures in red and dark grey. No orange.
 - [ ] Copy terse, concrete, confident — never hype.
 - [ ] Every input has all states: rest · hover · focus · filled · **invalid (icon+text, not colour alone)** · disabled · loading.
 - [ ] Fields wrapped in a form group (label + helper/error); focus ring never suppressed; destructive actions use a blocking dialog, not a toast.
