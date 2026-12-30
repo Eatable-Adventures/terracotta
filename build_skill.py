@@ -6,7 +6,7 @@ Run it after any change to Terracotta, then commit the result:
 
 It refreshes two things:
   plugins/terracotta/   the plugin that .claude-plugin/marketplace.json lists
-  dist/terracotta.skill the same skill as one file, for "Upload plugin" in Claude
+  dist/terracotta.zip   the same skill as one file, for "Upload plugin" in Claude
 """
 import json, shutil, subprocess, zipfile
 from pathlib import Path
@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PLUGIN = ROOT / "plugins" / "terracotta"
 SKILL = PLUGIN / "skills" / "terracotta"
-OUT = ROOT / "dist" / "terracotta.skill"
-# Source material and packaging: not needed to use the skill.
-SKIP = {"uploads", "plugins", "dist", ".claude-plugin", "build_skill.py", ".gitignore"}
+OUT = ROOT / "dist" / "terracotta.zip"
+# Source material, packaging and the documentation site: not needed to use the skill.
+SKIP = {"uploads", "site", "plugins", "dist", ".claude-plugin", "build_skill.py", ".gitignore"}
 LIMIT = 30 * 1024 * 1024  # Claude's limit for an unzipped skill
 
 # Only files that git tracks, so ignored internal notes can never be packaged.
@@ -48,4 +48,4 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         info = zipfile.ZipInfo(f"terracotta/{f}", (2026, 1, 1, 0, 0, 0))  # fixed date: same input, same file
         info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
         z.writestr(info, (SKILL / f).read_bytes())
-print(f"{len(files)} files, {size / 1048576:.1f} MB unzipped, {OUT.stat().st_size / 1048576:.1f} MB as .skill")
+print(f"{len(files)} files, {size / 1048576:.1f} MB unzipped, {OUT.stat().st_size / 1048576:.1f} MB zipped")
