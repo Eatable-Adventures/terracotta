@@ -140,6 +140,7 @@ Terse, concrete and proof-driven — **confident, not arrogant**. The register o
 | `maps-brand.js` | Brand map renderers (`EAMaps.load()` / `EAMaps.render.*`) on d3-geo + world-atlas. |
 | `components/` | Exported React components (see Components below). |
 | `templates/app-shell/` | Reusable product **app-shell** template (`AppShell.dc.html`) on the restrained brand — sidebar, top bar, metrics, table, highlight block. |
+| `templates/documents/` | **Document templates** in Spanish and English: Word, Google Docs, PowerPoint, Google Slides and A4 reports. Start with its `README.md`. |
 | `preview/` | Standalone specimen cards that populate the Design System tab (Type, Colors, Components, Navigation, Charts, Maps, Spacing, Brand). The Charts and Maps cards are generated from `ea_elementos`. |
 | `assets/` | Brand assets — `logo.svg` (Eatable Adventures wordmark). |
 | `ui_kits/ecosystem-db/` | A high-fidelity app recreation kept on the **previous** (Swiss) visual language — self-contained on its own local CSS. *Not yet re-skinned to the refreshed brand.* |
@@ -160,4 +161,5 @@ Terse, concrete and proof-driven — **confident, not arrogant**. The register o
 4. **Rounded surfaces, pill buttons, the CTA pulse on action.** Soft warm dividers; shadows only when floating.
 5. **Start from `templates/app-shell/`** for anything app-like, and from `Brand Foundations.html` to see the system whole.
 6. **Icons:** Material Symbols Outlined (weight 300), functional and secondary.
-7. **Decks, reports and slides:** go to `presentaciones/README.md`. They have their own base and rules, in Spanish (for example, titles in slides are fully bold).
+7. **Word, Google Docs, PowerPoint or A4 documents:** start from `templates/documents/`.
+8. **Decks, reports and slides:** go to `presentaciones/README.md`. They have their own base and rules, in Spanish (for example, titles in slides are fully bold).

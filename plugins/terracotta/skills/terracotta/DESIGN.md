@@ -124,6 +124,8 @@ One rule for every chart, in decks and in apps. **One series:** neutral grey (`-
 
 **Slides:** HTML decks live in `presentaciones/`: a fixed base (`ea_deck.py`, 1280 × 720) and 162 visual elements chosen by intent (`ea_elementos/`). Entry point, usage rules and review tool: `presentaciones/README.md`. Decks can be projected from the browser (`presentar=True`), and `ea_interactivo.py` holds live pieces that run JavaScript on screen and print as static slides.
 
+**Documents:** Word, Google Docs, PowerPoint and A4 templates are in `templates/documents/`. They follow the deck rules (titles fully bold with one red fragment, grey support blocks).
+
 **Rules:** Rubik everywhere; hairline axes + dashed guides, no boxed plots. Numbers as labels on the chart, one per element. Max five series or segments. No 3D, shadows or full pies. The only gradients inside a chart are the single-series area fade and the heatmap ramp.
 
 ### Maps & geography

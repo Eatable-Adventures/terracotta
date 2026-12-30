@@ -5,6 +5,7 @@ export const NAV: NavSection[] = [
   { id: 'start', label: 'Get started', icon: 'rocket_launch', items: [
     { id: 'start-about', label: 'About Terracotta', words: 'principles brand intensity' },
     { id: 'start-designing', label: 'Designing', words: 'documents decks reports consulting which intensity' },
+    { id: 'start-templates', label: 'Document templates', words: 'word google docs powerpoint slides a4 report pdf docx pptx download' },
     { id: 'start-developing', label: 'Developing', words: 'shadcn tailwind css install tokens code' },
     { id: 'start-claude', label: 'Claude skill', words: 'download install plugin ai agent' },
   ] },

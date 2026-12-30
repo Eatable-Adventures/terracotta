@@ -3,6 +3,7 @@ import { ALL } from './nav'
 import { TooltipProvider } from './components/ui/overlay'
 import { Toaster } from './components/ui/feedback'
 import { About, ClaudePage, Designing, Developing, Home } from './pages/start'
+import { Templates } from './pages/templates'
 import * as F from './pages/foundations'
 import { Feedback, Forms, Navigation } from './pages/patterns'
 import { ComponentPage, parseComponent } from './pages/component'
@@ -11,7 +12,7 @@ import { ChartTypes, ColourRule } from './pages/data'
 const Maps = React.lazy(() => import('./pages/maps').then(m => ({ default: m.Maps })))
 
 const PAGES: Record<string, React.ComponentType> = {
-  home: Home, 'start-about': About, 'start-designing': Designing, 'start-developing': Developing, 'start-claude': ClaudePage,
+  home: Home, 'start-about': About, 'start-designing': Designing, 'start-developing': Developing, 'start-templates': Templates, 'start-claude': ClaudePage,
   'foundations-color': F.Colour, 'foundations-typography': F.Typography, 'foundations-spacing': F.Spacing, 'foundations-shape': F.Shape, 'foundations-light': F.Light,
   'foundations-motion': F.Motion, 'foundations-icons': F.Icons, 'foundations-logo': F.Logo, 'foundations-voice': F.Voice, 'foundations-accessibility': F.Accessibility,
   'patterns-navigation': Navigation, 'patterns-forms': Forms, 'patterns-feedback': Feedback,
