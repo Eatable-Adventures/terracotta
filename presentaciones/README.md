@@ -53,6 +53,7 @@ description: >-
 | Poner logos de empresas | «Logos» en esta nota: `X.muro_logos` y `X.ecosistema_logos` |
 | Dudar entre varias opciones visuales | «Laboratorio de variantes» en esta nota |
 | Marcar un dato que aún no tengo | `==Por incluir==` en cualquier texto, también en títulos, cifras y rótulos de gráficas: sale marcado y `revisar_deck.py` lo lista. Una gráfica necesita un número: se marca el rótulo y se da un valor provisional |
+| Entregar en Word, Google Docs o PowerPoint, o un informe en A4 | `../templates/documents/README.md` |
 | Que la slide no quede a medias | «Llenar la slide» en esta nota |
 | Saber qué ha cambiado o qué falla | [[Versiones de Terracotta]] |
 
@@ -78,6 +79,7 @@ El repositorio `Eatable-Adventures/terracotta` es público. Solo existen en el e
 | Archivo | Para qué |
 |---|---|
 | `ea_deck.py` | Base fija: `portada()`, `agenda()`, `portadilla()`, `cabecera()`, `slide()`, `cierre()`, `documento()`, con `idioma="es"` o `"en"`. Todo embebido en base64 (HTML autocontenido) |
+| `ea_informe.py` | Informes en A4 (HTML y PDF) con las mismas piezas: `portada()`, `indice()`, `seccion()`, `figura()`, `tabla()`, `exportar()`. El texto fluye de página en página. Ejemplo: `templates/documents/build_a4.py` |
 | `ea_elementos/` | Paquete con los 162 elementos visuales en 14 familias, un módulo por familia, más `base.py` (tokens, primitivas, `Lienzo`, CSS, `cuerpo_slide`, `fila`, `columna`), `taxonomia.py`, `iconos.py` y `embudo_canonico.py` (el embudo de discos apilados, antes `pptx/funnel.py`) |
 | [[Taxonomía de elementos]] | Menú por intención (qué elemento para cada mensaje), con escala, datos y alternativas. Lo genera `build_galeria_elementos.py`; no se edita a mano |
 | [[Reglas de uso de elementos]] | El único documento de reglas para montar y revisar: selección, maquetación, encaje, color, tipografía, peso visual, tono, contenido, base fija, ilustración, iconos y medición |
